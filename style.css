@@ -10,16 +10,15 @@ a{color:var(--primary)}
 .wrap{max-width:880px;margin:0 auto;padding:0 24px}
 header.top{border-bottom:1px solid var(--border)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--text);text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 0;font-weight:800;font-size:20px;color:var(--text);text-decoration:none}
 .brand img{width:32px;height:32px}
-nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;display:inline-block;padding:12px 4px}
 nav a:hover{color:var(--primary)}
 .hero{padding:72px 0 56px}
 .hero h1{font-size:clamp(32px,6vw,52px);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px;font-weight:800}
 .hero h1 span{color:var(--primary)}
 .hero p{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:640px;margin:0 0 32px}
-.badge{display:inline-block;padding:14px 24px;border-radius:12px;background:var(--text);color:#fff;font-weight:600;text-decoration:none}
-.badge small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.soon{display:inline-block;margin:0;padding:8px 16px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:15px;font-weight:600;background:var(--bg-alt)}
 section{padding:48px 0;border-top:1px solid var(--border)}
 section.alt{background:var(--bg-alt)}
 h2{font-size:28px;letter-spacing:-.01em;margin:0 0 24px;font-weight:700}
@@ -34,9 +33,12 @@ ul.points strong{display:block}
 .privacy-box{background:var(--primary-soft);border-radius:14px;padding:24px}
 .privacy-box p{margin:0 0 8px}
 footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:14px}
-footer a{color:var(--muted)}
+footer a{color:var(--muted);display:inline-block;padding:12px 0;margin:-12px 0}
 .policy{padding:48px 0 64px}
 .policy h1{font-size:36px;margin:0 0 8px;letter-spacing:-.02em}
 .policy .date{color:var(--muted);margin:0 0 32px}
 .policy h2{font-size:21px;margin:36px 0 10px}
 .policy p,.policy li{color:#1F2937}
+.notfound{padding:96px 0;text-align:center}
+.notfound h1{font-size:36px;line-height:1.2;margin:0 0 12px}
+.notfound p{color:var(--muted);margin:0 0 24px}
