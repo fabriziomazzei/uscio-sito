@@ -27,6 +27,9 @@
   const U = window.UscioMese;
   if (U) {
     scrivi('banca', U.banca);
+    scrivi('sw', `${U.SW.length} su 10`);
+    const sw = schermo.querySelector('.app-sw');
+    if (sw) sw.style.setProperty('--sw', `${U.SW.length * 10}%`);
     scrivi('permessi', `${U.permessi} h`);
     scrivi('mese', `${maiuscola(MESI[U.M])} ${U.Y}`);
     // Il prossimo giorno libero, contando anche il giorno di ferie del mese
@@ -153,7 +156,7 @@
   const tratto = (p, da, a) => limita((p - da) / (a - da));
   const app = schermo.querySelector('.app');
   const frasi = [...palco.querySelectorAll('.frasi li')];
-  const P0 = 0.55, FRASI_DA = 0.58, PASSO_F = 0.09, TUTTA = 0.96;
+  const P0 = 0.55, FRASI_DA = 0.58, PASSO_F = 0.065, TUTTA = 0.97;
   let statoFrasi = '';
   function leFrasi(p) {
     const k = p < FRASI_DA ? -1 : Math.min(frasi.length - 1, Math.floor((p - FRASI_DA) / PASSO_F));

@@ -46,8 +46,8 @@
     <div class="lama" aria-hidden="true"></div>
   </div>
   <div class="accanto">
-    <p class="sotto">Smetti di fare i conti a mano. Sai a che ora puoi andare a casa e quanti giorni liberi ti restano, e organizzi il tuo tempo senza stress.</p>
-    <p class="nota">Ferie, permessi, banca ore e smart working in un'app sola, sul tuo telefono. Senza account e senza pubblicità.</p>
+    <p class="sotto">Con Uscio organizzi il tuo lavoro con facilità. Meno stress, più tempo per te.</p>
+    <p class="nota">Orario di uscita, pausa pranzo, ferie, permessi, ex festività, banca ore e smart working in un'app sola, sul tuo telefono. Senza account e senza pubblicità. Gratis.</p>
     <div class="azioni">
       <button class="timbra" type="button" hidden>Timbra l'uscita</button>
       <p class="presto">Presto su Google Play</p>
@@ -97,8 +97,7 @@
         <li data-strato="ferie"><span class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.4l3.7 3.7 7.4-8.1"/></svg></span><span class="voce">Le ferie, dove ti regalano un ponte</span></li>
         <li data-strato="banca"><span class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.4l3.7 3.7 7.4-8.1"/></svg></span><span class="voce">I minuti in più, nella banca ore</span></li>
       </ul>
-      <p class="controllo">Ogni mese, tutto sotto controllo.</p>
-      <p class="nota-mese">Esempio sul mese in corso.</p>
+      <p class="controllo">Ogni mese, nessuna sorpresa.</p>
     </div>
   </div>
 </section>
@@ -140,7 +139,7 @@
           <p>Gli 8 giorni di ferie che non hai usato passano da soli al 2028 e il calendario si aggiorna con le nuove feste. Succede ogni anno, senza che tu faccia niente.</p>
         </div>
       </div>
-      <p class="conto" aria-hidden="true"><span class="conto-su">Ti restano</span> <span class="conto-n">24</span> <span class="conto-giorni">giorni di ferie</span><span class="conto-nota">In un anno di esempio.</span></p>
+      <p class="conto" aria-hidden="true"><span class="conto-su">Ti restano</span> <span class="conto-n">24</span> <span class="conto-giorni">giorni di ferie</span><span class="conto-nota"></span></p>
     </div>
   </div>
 </section>
@@ -154,6 +153,7 @@
         <div class="app">
           <div class="app-stato"><span>17:30</span><span class="app-segnali"><i></i><i></i><i></i></span></div>
           <div class="app-testa"><span class="app-nome">Uscio</span><span class="app-anno" data-parte="anno">‹ <b data-app="anno">2026</b> ›</span></div>
+          <div class="app-notifica" data-parte="notifica"><span class="app-icona"></span><p><b>Uscio</b> Sono le 17:42: puoi andare a casa.</p></div>
           <div class="app-riquadro" data-parte="oggi">
             <p class="app-et">Oggi</p>
             <p class="app-grande">Esci alle <b>17:42</b></p>
@@ -169,9 +169,10 @@
             <p class="app-et">Ti restano nel <span data-app="anno">2026</span></p>
             <div class="app-saldi"><p><span>Ferie</span><b>152 h</b></p><p><span>Permessi</span><b data-app="permessi">102 h</b></p><p><span>Banca ore</span><b data-app="banca">+2:20</b></p></div>
           </div>
-          <div class="app-riquadro app-cal">
+          <div class="app-riquadro app-cal" data-parte="sw">
             <p class="app-et" data-app="mese">Il mese</p>
             <div class="app-mese"></div>
+            <div class="app-sw"><p>Smart working <b data-app="sw">3 su 10</b></p><div class="app-barra"><span></span></div></div>
           </div>
           <div class="app-nav"><span>Dashboard</span><span>Uscita</span><span>Saldi</span><span>Impostazioni</span></div>
         </div>
@@ -181,8 +182,10 @@
       <p class="lead">L'orario di oggi, il mese e l'anno stanno nel tuo telefono. Niente fogli Excel, niente conti a mano.</p>
       <ul class="frasi">
         <li data-parte="oggi">Segni l'entrata e sai già a che ora esci.</li>
+        <li data-parte="notifica">Quando è ora, una notifica ti dice che puoi andare.</li>
         <li data-parte="libero">Vedi subito quanto manca al prossimo giorno libero.</li>
         <li data-parte="saldi">Ferie, permessi e banca ore: sai sempre quanto ti resta.</li>
+        <li data-parte="sw">Lo smart working ti avvisa prima di superare il limite.</li>
         <li data-parte="anno">A gennaio i residui passano da soli all'anno nuovo.</li>
       </ul>
     </div>

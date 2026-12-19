@@ -123,7 +123,7 @@ html[data-stato="fuori"] .mese.vivo .palco::before{opacity:1}
 .spunta svg,.sigillo svg{display:block;width:74%;height:74%;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .spunta path,.sigillo path{stroke-dasharray:17;stroke-dashoffset:0}
 .controllo{margin:clamp(16px,3svh,28px) 0 0;color:var(--verde-scuro);font-size:clamp(21px,2.2vw,28px);line-height:1.2;font-weight:800;font-stretch:108%}
-.nota-mese,.sigillo{display:none}
+.sigillo{display:none}
 .mese.vivo .calendario{height:clamp(200px,40svh,380px)}
 .mese.vivo h2{grid-area:titolo;margin:0}
 .mese.vivo .calendario{grid-area:cal}
@@ -136,8 +136,6 @@ html[data-stato="fuori"] .mese.vivo .palco::before{opacity:1}
 .mese.vivo li.fatto .spunta path{stroke-dashoffset:0}
 .mese.vivo .controllo{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .mese.vivo .palco.chiuso .controllo{opacity:1;transform:none}
-.mese.vivo .nota-mese{display:block;margin:10px 0 0;color:var(--testo-2);font-size:14px;font-weight:500;opacity:0;transition:opacity .4s ease}
-.mese.vivo .palco.avviato .nota-mese{opacity:1}
 .mese.vivo .sigillo{display:grid;place-items:center;position:absolute;z-index:1;left:var(--sig-x,0);top:var(--sig-y,0);width:var(--sig-d,56px);height:var(--sig-d,56px);border-radius:50%;background:var(--verde);box-shadow:0 12px 26px -12px rgb(0 70 34 / .7);transform:translate(-50%,-50%) scale(0) rotate(-24deg);transition:transform .3s cubic-bezier(.4,0,1,1)}
 .mese.vivo .palco.chiuso:not(.sciolto) .sigillo{transform:translate(-50%,-50%) scale(1) rotate(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .1s}
 .mese.vivo .sigillo path{stroke-dashoffset:17;transition:stroke-dashoffset .2s ease}
@@ -180,7 +178,7 @@ html.js .orari li:not(.passata) .quando{color:var(--attesa)}
 .al-sole{text-shadow:calc(var(--ox,6) * .8px) calc(var(--oy,8) * .8px) 4px rgb(190 120 0 / .26)}
 .tutto .lead{margin:0}
 .tutto:not(.vivo) .tutto-palco{overflow:hidden}
-.tutto.vivo{height:calc(100vh + 330vh);height:calc(100svh + 330svh)}
+.tutto.vivo{height:calc(100vh + 400vh);height:calc(100svh + 400svh)}
 .tutto.vivo .tutto-palco{position:sticky;top:0;height:100vh;height:100svh;padding:clamp(16px,3svh,32px) var(--margine)}
 .tutto.vivo .tutto-palco::before{content:"";position:absolute;inset:0;z-index:-2;background:#fff;opacity:0}
 .tutto.vivo .tutto-palco.pieno::before{opacity:1}
@@ -230,7 +228,7 @@ html[data-stato="fuori"] .tutto-tela{opacity:0}
 .app-saldi{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqi;margin-top:1.2cqi}
 .app-saldi p span{display:block;color:var(--inchiostro-2);font-size:2.9cqi}
 .app-saldi b{font-size:4.5cqi;font-weight:780;font-variant-numeric:tabular-nums}
-.app-cal{flex:1 1 auto;min-height:0}
+.app-cal{flex:0 1 auto;min-height:0}
 .app-cal:has(> .app-mese:empty){visibility:hidden}
 .app-mese{display:grid;grid-template-columns:repeat(7,1fr);gap:.9cqi;margin-top:1.6cqi}
 .app-mese i{display:grid;place-items:center;aspect-ratio:1;border-radius:1.3cqi;background:#F4F6F5;color:var(--inchiostro);font-size:2.7cqi;font-style:normal;font-weight:650;font-variant-numeric:tabular-nums}
@@ -241,6 +239,17 @@ html[data-stato="fuori"] .tutto-tela{opacity:0}
 .app-mese i.p{background:#FFEBB5;color:#7A4E00}
 .app-mese i.f{background:#FFC94D}
 .app-mese i.oggi{background:var(--verde);color:#fff}
+/* La notifica scende dall'alto solo quando se ne parla accanto al telefono */
+.app-notifica{position:absolute;z-index:3;left:3cqi;right:3cqi;top:7cqi;display:flex;align-items:center;gap:2.4cqi;padding:2.6cqi 3cqi;border-radius:4.4cqi;background:#fff;box-shadow:0 1.6cqi 5cqi -1.6cqi rgb(23 34 28 / .45);font-size:3.2cqi;line-height:1.3}
+.app-notifica b{display:block;font-size:2.9cqi;font-weight:760}
+.app-icona{flex:none;width:7cqi;height:7cqi;border-radius:1.8cqi;background:linear-gradient(90deg,#0B3B22 0 45%,#FFC94D 45%) 50% 70%/40% 58% no-repeat,#00843F}
+.app .app-notifica:not(.acceso),.tutto.vivo .app.mira .app-notifica:not(.acceso){opacity:0;transform:translateY(-130%)}
+.tutto.vivo .app .app-notifica.acceso{transform:none}
+.app-sw{margin-top:2.4cqi}
+.app-sw p{display:flex;justify-content:space-between;color:var(--inchiostro-2);font-size:3.1cqi;font-weight:650}
+.app-sw b{color:var(--verde-scuro);font-weight:780}
+.app-sw .app-barra{margin-top:1.2cqi}
+.app-sw .app-barra span{width:var(--sw,30%)}
 .app-nav{display:flex;justify-content:space-around;margin:auto -3.6cqi 0;padding:2.6cqi 1cqi 4.2cqi;border-top:1px solid #E3E8E4;background:#fff;color:var(--inchiostro-2);font-size:2.6cqi;font-weight:600}
 .app-nav span:first-child{color:var(--verde-scuro);font-weight:760}
 
@@ -335,7 +344,6 @@ html.documento .piede{background:#fff}
   .spunte{gap:4px}
   .spunte li{font-size:15px}
   .controllo{margin-top:10px;font-size:18px}
-  .mese.vivo .nota-mese{margin-top:4px;font-size:12px}
   .tutto h2{font-size:26px}
   .tutto .lead{font-size:17px}
   .telefono{--tw:min(300px,calc(min(64svh,100svh - 230px) * .4615))}

@@ -207,7 +207,7 @@
     const cap = p < A ? 0 : p >= B ? 5 : 1 + Math.floor(G27[oggi].mese / 3);
     const nuovo = ridotto.matches ? m > 0.5 : m >= 0.5;
     let ferie = ALL_INIZIO - feriePrima[cur < 0 ? 0 : Math.min(N27, cur + 1)];
-    let nota = 'In un anno di esempio.';
+    let nota = '';
     if (cap === 1) nota = `Di cui ${DA_PRIMA} avanzati dal ${ANNO - 1}.`;
     if (cap === 5) {
       ferie = nuovo ? AVANZO + NUOVE : AVANZO;
