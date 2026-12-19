@@ -1,7 +1,8 @@
 /* Uscio, la home che si muove.
    - La porta si socchiude all'arrivo, si apre di più avvicinando il mouse o scorrendo.
    - Dietro alla porta c'è un fondo a puntini: il mouse ci lascia un solco che si richiude, un tocco lo increspa.
-   - "Timbra l'uscita": la porta si spalanca, i pezzi della giornata escono dalla porta e la luce del fuori
+     Più giù i puntini continuano e diventano i giorni dell'anno (anno.js).
+   - "Timbra l'uscita": la porta si spalanca, l'aria del fuori spazza via i puntini e la luce calda
      riempie la pagina. Per rientrare bisogna confermare.
    - Scorrendo la giornata passano le ore; nella zona al sole le ombre girano come se si muovesse il sole. */
 (() => {
@@ -21,7 +22,6 @@
   const conferma = $('.conferma');
   const resta = $('.resta');
   const rientra = $('.rientra');
-  const pezzi = $$('.pezzo > *');
   const giornata = $('.giornata');
   const giorno = $('.giorno');
   const orari = $('.orari');
@@ -54,6 +54,11 @@
     return Math.min(1, Math.max(0, 1 - bordo / w));
   }
 
+  function misuraLama() {
+    const spazio = ingresso.getBoundingClientRect().bottom - porta.getBoundingClientRect().bottom;
+    lama.style.setProperty('--lama-max', `${Math.max(120, Math.round(spazio))}px`);
+  }
+
   function disegnaPorta() {
     const g = luceDalVano(stato.angolo);
     scena.style.setProperty('--angolo', stato.angolo.toFixed(2));
@@ -78,7 +83,7 @@
     if (!giro) giro = requestAnimationFrame(passo);
   }
 
-  /* ---------- Scorrendo: porta, pezzi, giornata, sole ---------- */
+  /* ---------- Scorrendo: porta, giornata, sole ---------- */
   const ORE = righe.map((li) => {
     const m = /^(\d{1,2}):(\d{2})$/.exec(li.dataset.ora || '');
     return m ? (+m[1]) * 60 + (+m[2]) : null;
@@ -139,7 +144,6 @@
     scrollInAttesa = false;
     const h = ingresso.offsetHeight;
     stato.scorso = Math.min(1, Math.max(0, scrollY / (h * 0.7)));
-    if (!ridotto.matches) ingresso.style.setProperty('--sy', Math.min(1.5, scrollY / h).toFixed(4));
     anima();
     scorriGiornata();
     ombreAlSole();
@@ -185,6 +189,8 @@
   let x0 = new Float32Array(0), y0 = x0, dx = x0, dy = x0, vx = x0, vy = x0;
   let fondoGiro = 0, tempo = 0, inMoto = 0, livelli = [];
   let traccia = []; // dove è passato il mouse dall'ultimo fotogramma (null = è uscito dalla zona)
+  // Sotto l'ingresso i puntini continuano nella sezione dell'anno: lì niente sfumatura (con il movimento ridotto sì)
+  const continua = () => !!document.querySelector('.anno') && !ridotto.matches;
   const onde = [];
 
   function costruisci() {
@@ -209,10 +215,12 @@
     }
     if (prima) [dx, dy, vx, vy].forEach((a, j) => a.set(prima[j].subarray(0, Math.min(n, prima[j].length))));
     W = w; H = h; colonne = c; file = f;
-    // Le file in alto e in basso sfumano (qui e non con una maschera CSS, che a ogni fotogramma costa molto di più)
+    // Le file in alto sfumano, e in basso solo se la griglia non continua più giù
+    // (qui e non con una maschera CSS, che a ogni fotogramma costa molto di più)
+    const sfuma = !continua();
     livelli = Array.from({ length: f }, (_, j) => {
       const y = (PASSO / 2 + j * PASSO) / h;
-      return Math.round(Math.max(0, Math.min(1, y / 0.1, (1 - y) / 0.26)) * 10);
+      return Math.round(Math.max(0, Math.min(1, y / 0.1, sfuma ? (1 - y) / 0.26 : 1)) * 10);
     });
     disegna();
   }
@@ -380,35 +388,26 @@
       increspa(e.clientX, e.clientY, 1.2, 0.5, 280);
     });
   }
-  // Timbrando l'uscita, l'aria che entra dalla porta spazza i puntini
+  // Timbrando l'uscita, l'aria che entra dalla porta spazza i puntini (anche quelli dell'anno, se si vedono)
   const soffio = () => {
     if (ridotto.matches) return;
     const v = vano.getBoundingClientRect();
-    increspa(v.left + v.width * 0.6, v.top + v.height * 0.5, 2.2, 1.1, Math.max(W, H));
+    const x = v.left + v.width * 0.6, y = v.top + v.height * 0.5;
+    increspa(x, y, 2.2, 1.1, Math.max(W, H));
+    document.dispatchEvent(new CustomEvent('uscio:soffio', { detail: { x, y } }));
   };
 
-  addEventListener('resize', () => { disegnaPorta(); scorriGiornata(); ombreAlSole(); });
+  addEventListener('resize', () => { misuraLama(); disegnaPorta(); scorriGiornata(); ombreAlSole(); });
 
   /* ---------- Timbra l'uscita, e per rientrare si conferma ---------- */
   if (tasto && esito && rientro && torna && conferma && resta && rientra) {
     const timbra = (fuori) => {
       stato.fuori = fuori;
-      if (fuori) {
-        // Ogni pezzo punta verso il centro del vano
-        const v = vano.getBoundingClientRect();
-        const cx = v.left + v.width * 0.6;
-        const cy = v.top + v.height * 0.55;
-        pezzi.forEach((el) => {
-          const r = el.getBoundingClientRect();
-          if (!r.width) return;
-          el.style.setProperty('--fx', `${(cx - (r.left + r.width / 2)).toFixed(0)}px`);
-          el.style.setProperty('--fy', `${(cy - (r.top + r.height / 2)).toFixed(0)}px`);
-        });
-      }
       root.dataset.stato = fuori ? 'fuori' : 'dentro';
       if (fuori) soffio();
-      const ora = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-      esito.textContent = `${fuori ? 'Uscita' : 'Entrata'} timbrata alle ${ora}.`;
+      esito.textContent = fuori
+        ? 'Uscita timbrata. Il resto della giornata è tuo.'
+        : 'Entrata timbrata. Quando puoi uscire, te lo dice Uscio.';
       tasto.hidden = fuori;
       conferma.hidden = true;
       torna.hidden = false;
@@ -434,6 +433,8 @@
     conferma.addEventListener('keydown', (e) => { if (e.key === 'Escape') chiudiConferma(); });
   }
 
+  misuraLama();
+  new ResizeObserver(misuraLama).observe(ingresso);
   disegnaPorta();
   scorriGiornata();
   ombreAlSole();

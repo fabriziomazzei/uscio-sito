@@ -24,6 +24,7 @@
 <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/porta.js" defer></script>
+<script src="/anno.js" defer></script>
 </head>
 <body class="home">
 <header class="testa">
@@ -33,11 +34,6 @@
 
 <main>
 <section class="ingresso" aria-labelledby="titolo">
-  <div class="pezzi" aria-hidden="true">
-    <span class="pezzo p1"><span class="pillola">Entrata <b>8:47</b></span></span>
-    <span class="pezzo p2"><span class="tessera ferie">14</span></span>
-    <span class="pezzo p4"><span class="pillola uscita">Uscita <b>17:42</b></span></span>
-  </div>
   <div class="porta">
     <h1 class="scena" id="titolo">
       <span class="anta"><span class="riga">Gestisci</span> <span class="riga">il dentro.</span></span>
@@ -46,8 +42,8 @@
     <div class="lama" aria-hidden="true"></div>
   </div>
   <div class="accanto">
-    <p class="sotto">Uscio tiene il conto di ferie, permessi e ore di lavoro, e ti dice a che ora puoi andare a casa.</p>
-    <p class="nota">Tutto resta sul tuo telefono, senza account e senza pubblicità.</p>
+    <p class="sotto">Sai a che ora puoi uscire oggi e quanti giorni liberi ti restano quest'anno. I conti li fa Uscio.</p>
+    <p class="nota">Ferie, permessi, banca ore e smart working in un'app sola, sul tuo telefono. Senza account e senza pubblicità.</p>
     <div class="azioni">
       <button class="timbra" type="button" hidden>Timbra l'uscita</button>
       <p class="presto">Presto su Google Play</p>
@@ -66,20 +62,62 @@
   </div>
 </section>
 
-<section class="giornata" id="cosa-fa" aria-labelledby="h-giornata">
+<section class="anno" id="cosa-fa" aria-labelledby="h-anno">
+  <div class="palco">
+    <div class="velo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="calendario" aria-hidden="true"></div>
+    <div class="racconto">
+      <div class="capitoli">
+        <div class="capitolo">
+          <p class="stagione">2027</p>
+          <h2 id="h-anno">Il tuo anno, giorno per giorno.</h2>
+          <p>Da gennaio a dicembre sai quanti giorni liberi ti restano, senza cercarli in busta paga.</p>
+        </div>
+        <div class="capitolo">
+          <p class="stagione inverno">Inverno</p>
+          <h3>Gennaio riparte da dove avevi lasciato.</h3>
+          <p>I 4 giorni di ferie avanzati nel 2026 sono già qui, sommati ai nuovi. Lo stesso vale per i permessi.</p>
+        </div>
+        <div class="capitolo">
+          <p class="stagione primavera">Primavera</p>
+          <h3>Le feste le trovi già segnate.</h3>
+          <p>Quelle nazionali e quella del tuo santo patrono. Le vedi in anticipo e scegli dove mettere le ferie: due giorni dopo il 2 giugno ti danno cinque giorni di fila.</p>
+        </div>
+        <div class="capitolo">
+          <p class="stagione estate">Estate</p>
+          <h3>Prenoti le vacanze sapendo quanti giorni hai.</h3>
+          <p>Prima di chiedere le ferie di agosto sai quante te ne restano, in giorni o in ore. Al rientro trovi il conto aggiornato.</p>
+        </div>
+        <div class="capitolo">
+          <p class="stagione autunno">Autunno</p>
+          <h3>A dicembre sai cosa ti resta.</h3>
+          <p>Permessi, ex-festività e banca ore sono sempre aggiornati, così non ti dimentichi le ore che ti spettano.</p>
+        </div>
+        <div class="capitolo">
+          <p class="stagione">2028</p>
+          <h3>Il nuovo anno parte in ordine.</h3>
+          <p>Gli 8 giorni di ferie che non hai usato passano da soli al 2028 e il calendario si aggiorna con le nuove feste. Succede ogni anno, senza che tu faccia niente.</p>
+        </div>
+      </div>
+      <p class="conto" aria-hidden="true"><span class="conto-su">Ti restano</span> <span class="conto-n">24</span> <span class="conto-giorni">giorni di ferie</span><span class="conto-nota">In un anno di esempio.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="giornata" id="giornata" aria-labelledby="h-giornata">
   <div class="cornice">
-    <h2 id="h-giornata">La giornata di lavoro, con i conti già fatti.</h2>
+    <h2 id="h-giornata">Ogni giorno esci all'ora giusta.</h2>
     <div class="giorno">
       <div class="orologio" aria-hidden="true">
         <svg viewBox="0 0 200 200"><circle class="quadrante" cx="100" cy="100" r="94"/><path class="tacche" d="M100 14v14M186 100h-14M100 186v-14M14 100h14"/><path class="ore" d="M100 100V54"/><path class="minuti" d="M100 100V30"/><circle class="perno" cx="100" cy="100" r="6"/></svg>
         <span class="lettura">8:47</span>
       </div>
       <ol class="orari">
-        <li data-ora="8:47"><span class="quando">8:47</span><div><h3>Entri</h3><p>Segni l'ora di entrata e la pausa. Uscio calcola a che ora puoi uscire.</p></div></li>
-        <li data-ora="13:00"><span class="quando">13:00</span><div><h3>Pausa pranzo</h3><p>Un timer ti avvisa quando la pausa finisce.</p></div></li>
-        <li data-ora="17:42"><span class="quando">17:42</span><div><h3>Puoi uscire</h3><p>Uscio ti avvisa quando è il momento.</p></div></li>
-        <li data-ora="18:07"><span class="quando">18:07</span><div><h3>Esci più tardi</h3><p>Straordinari e recuperi finiscono nella banca ore, sempre in pari.</p></div></li>
-        <li data-ora="Venerdì"><span class="quando">Venerdì</span><div><h3>Lavori da casa</h3><p>Tieni il conto dei giorni in smart working e vedi quando superi i limiti che hai impostato.</p></div></li>
+        <li data-ora="8:47"><span class="quando">8:47</span><div><h3>Entri</h3><p>Segni l'entrata e Uscio calcola subito a che ora puoi uscire, pausa compresa.</p></div></li>
+        <li data-ora="13:00"><span class="quando">13:00</span><div><h3>Pausa pranzo</h3><p>Goditi il pranzo senza guardare l'orologio: un timer ti avvisa quando la pausa finisce.</p></div></li>
+        <li data-ora="17:42"><span class="quando">17:42</span><div><h3>Puoi uscire</h3><p>Una notifica ti dice che è ora di andare, senza un minuto in più.</p></div></li>
+        <li data-ora="18:07"><span class="quando">18:07</span><div><h3>Esci più tardi</h3><p>I minuti in più finiscono nella banca ore e te li ritrovi quando ti servono.</p></div></li>
+        <li data-ora="Venerdì"><span class="quando">Venerdì</span><div><h3>Lavori da casa</h3><p>Conti i giorni in smart working e vedi subito quando superi i limiti che hai impostato.</p></div></li>
       </ol>
     </div>
   </div>
@@ -87,32 +125,22 @@
 
 <div class="soglia">
 <div class="esterno">
-  <section class="tempo" aria-labelledby="h-tempo">
-    <div class="cornice">
-      <h2 id="h-tempo" class="al-sole">Il tempo libero che ti resta, anno per anno.</h2>
-      <p class="esempio al-sole">Ti restano 14 giorni di ferie, 22 ore di permessi e 32 ore di <span class="unito">ex-festività</span>.</p>
-      <p class="didascalia">Un esempio di quello che ti mostra Uscio.</p>
-      <ul class="liberi">
-        <li><h3>Ferie, permessi ed ex-festività</h3><p>Vedi quanto ti resta, in ore o in giorni.</p></li>
-        <li><h3>Riporto automatico</h3><p>I residui passano da soli all'anno dopo, e puoi sempre correggerli a mano.</p></li>
-        <li><h3>Festività</h3><p>Nazionali e del tuo santo patrono, già nel calendario.</p></li>
-      </ul>
-    </div>
-  </section>
-
   <section class="dati" aria-labelledby="h-dati">
     <div class="cornice">
-      <div class="chiusa">
-        <h2 id="h-dati">Uscio fa uscire te, non i tuoi dati.</h2>
-        <p>Non serve registrarsi e non c'è pubblicità. Quello che inserisci resta sul tuo telefono e non viene inviato a noi né a nessun altro. Funziona anche offline.</p>
-      </div>
+      <h2 id="h-dati" class="al-sole">Uscio fa uscire te, non i tuoi dati.</h2>
+      <p class="lead">Quello che inserisci resta sul tuo telefono e non arriva a noi.</p>
+      <ul class="fatti">
+        <li><h3>Niente account</h3><p>Apri l'app e la usi. Nessuna email, nessuna password.</p></li>
+        <li><h3>Niente pubblicità</h3><p>Nessun banner tra te e i tuoi conti.</p></li>
+        <li><h3>Anche offline</h3><p>Funziona senza campo, in metropolitana o in un capannone.</p></li>
+      </ul>
     </div>
   </section>
 
   <section class="chiusura" aria-labelledby="h-chi">
     <div class="cornice">
       <h2 id="h-chi" class="al-sole">Per chi lavora da dipendente in Italia.</h2>
-      <p>Per chi vuole sapere, senza fare conti su un foglio, quanti giorni liberi gli restano e a che ora può andare a casa. Non serve che la tua azienda la adotti: è tua.</p>
+      <p class="lead">Non serve che la tua azienda la adotti: la scarichi, inserisci il tuo orario e da lì i conti li fa Uscio.</p>
       <p class="arrivo">Uscio arriva presto su Google Play. Per domande e suggerimenti scrivi a <a href="mailto:contatti@uscio.app">contatti@uscio.app</a>.</p>
     </div>
   </section>
@@ -122,7 +150,7 @@
 
 <footer class="piede">
   <div class="cornice">
-    <p>Uscio è un progetto di Fabrizio Mazzei</p>
+    <p>Uscio è un'app di <a class="firma" href="https://www.fabriziomazzei.it/">Fabrizio Mazzei</a></p>
     <nav aria-label="Link utili"><a href="/privacy/">Privacy</a><a href="mailto:contatti@uscio.app">contatti@uscio.app</a></nav>
   </div>
 </footer>
