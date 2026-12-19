@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="documento">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,15 +19,16 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="/"><img src="/favicon.svg" alt="">Uscio</a>
-  <nav><a href="/">Home</a></nav>
-</div></header>
+<header class="testa">
+  <a class="marchio" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#00843F"/><path d="M20 54V14a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v40z" fill="#FFC94D"/><path d="M20 11.5 35 15.2V50.3L20 54z" fill="#0B3B22"/><circle cx="31.4" cy="33.6" r="2.1" fill="#FFC94D"/></svg><span>Uscio</span></a>
+  <nav aria-label="Principale"><a href="/">Home</a></nav>
+</header>
 
-<main class="policy"><div class="wrap">
+<main class="policy">
 <h1>Privacy policy di Uscio</h1>
 <p class="date">Ultimo aggiornamento: 17 dicembre 2026</p>
 
@@ -77,10 +78,13 @@
 
 <h2>Modifiche</h2>
 <p>Se questa privacy policy cambia, la versione aggiornata sarà pubblicata su questa pagina con la nuova data. Se in futuro l'app iniziasse a trattare dati in modo diverso, lo diremo qui prima che succeda.</p>
-</div></main>
+</main>
 
-<footer><div class="wrap">
-  Uscio è un progetto di Fabrizio Mazzei · <a href="/">Home</a> · <a href="mailto:contatti@uscio.app">contatti@uscio.app</a>
-</div></footer>
+<footer class="piede">
+  <div class="cornice">
+    <p>Uscio è un progetto di Fabrizio Mazzei</p>
+    <nav aria-label="Link utili"><a href="/">Home</a><a href="mailto:contatti@uscio.app">contatti@uscio.app</a></nav>
+  </div>
+</footer>
 </body>
 </html>

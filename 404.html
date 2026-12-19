@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="documento">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,20 +8,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="/"><img src="/favicon.svg" alt="">Uscio</a>
-  <nav><a href="/privacy/">Privacy</a></nav>
-</div></header>
-<main class="notfound"><div class="wrap">
+<header class="testa">
+  <a class="marchio" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#00843F"/><path d="M20 54V14a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v40z" fill="#FFC94D"/><path d="M20 11.5 35 15.2V50.3L20 54z" fill="#0B3B22"/><circle cx="31.4" cy="33.6" r="2.1" fill="#FFC94D"/></svg><span>Uscio</span></a>
+  <nav aria-label="Principale"><a href="/privacy/">Privacy</a></nav>
+</header>
+<main class="notfound">
   <h1>Questa pagina non c'è</h1>
   <p>Forse il link è sbagliato o la pagina è stata spostata.</p>
   <p><a href="/">Torna alla home</a></p>
-</div></main>
-<footer><div class="wrap">
-  Uscio è un progetto di Fabrizio Mazzei · <a href="/privacy/">Privacy</a> · <a href="mailto:contatti@uscio.app">contatti@uscio.app</a>
-</div></footer>
+</main>
+<footer class="piede">
+  <div class="cornice">
+    <p>Uscio è un progetto di Fabrizio Mazzei</p>
+    <nav aria-label="Link utili"><a href="/privacy/">Privacy</a><a href="mailto:contatti@uscio.app">contatti@uscio.app</a></nav>
+  </div>
+</footer>
 </body>
 </html>

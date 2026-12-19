@@ -1,76 +1,130 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-stato="dentro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uscio · Ferie, permessi e orario di uscita</title>
 <meta name="description" content="Uscio ti dice quanto tempo libero ti resta e quando puoi andare a casa. Ferie, permessi, banca ore e orario di uscita, tutto sul tuo telefono, senza account e senza pubblicità.">
 <link rel="canonical" href="https://uscio.app/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; img-src 'self' data:; base-uri 'self'; form-action 'none'">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#EEF2EF">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Uscio">
-<meta property="og:title" content="Uscio · Ferie, permessi e orario di uscita">
-<meta property="og:description" content="Quanto tempo libero ti resta, e quando puoi andare a casa. Ferie, permessi, banca ore e orario di uscita, tutto sul telefono.">
+<meta property="og:title" content="Uscio · Gestisci il dentro, goditi il fuori">
+<meta property="og:description" content="Ferie, permessi, banca ore e orario di uscita per chi lavora da dipendente. Tutto sul telefono, senza account e senza pubblicità.">
 <meta property="og:url" content="https://uscio.app/">
 <meta property="og:image" content="https://uscio.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script src="/porta.js" defer></script>
 </head>
-<body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="/"><img src="/favicon.svg" alt="">Uscio</a>
-  <nav><a href="/privacy/">Privacy</a></nav>
-</div></header>
+<body class="home">
+<header class="testa">
+  <a class="marchio" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#00843F"/><path d="M20 54V14a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v40z" fill="#FFC94D"/><path d="M20 11.5 35 15.2V50.3L20 54z" fill="#0B3B22"/><circle cx="31.4" cy="33.6" r="2.1" fill="#FFC94D"/></svg><span>Uscio</span></a>
+  <nav aria-label="Principale"><a href="#cosa-fa">Cosa fa</a><a href="/privacy/">Privacy</a></nav>
+</header>
 
 <main>
-<div class="hero"><div class="wrap">
-  <h1>Quanto tempo libero ti resta, <span>e quando puoi andare a casa.</span></h1>
-  <p>Ferie, permessi, banca ore e orario di uscita per chi lavora da dipendente. Tutto sul tuo telefono, senza account e senza pubblicità.</p>
-  <p class="soon">Presto su Google Play</p>
-</div></div>
-
-<section class="alt"><div class="wrap">
-  <h2>Cosa fa</h2>
-  <div class="grid">
-    <div class="card"><h3>Ferie, permessi ed ex-festività</h3><p>Vedi quanto ti resta, anno per anno. I residui passano da solo all'anno dopo, e puoi sempre correggerli a mano.</p></div>
-    <div class="card"><h3>Quando esco?</h3><p>Inserisci l'ora di entrata e la pausa: Uscio ti dice a che ora puoi uscire e ti avvisa quando è il momento.</p></div>
-    <div class="card"><h3>Pausa pranzo</h3><p>Un timer che ti avvisa quando la pausa finisce.</p></div>
-    <div class="card"><h3>Banca ore</h3><p>Straordinari e recuperi sempre in pari.</p></div>
-    <div class="card"><h3>Smart working</h3><p>Tieni il conto dei giorni da casa e vedi quando superi i limiti che hai impostato.</p></div>
-    <div class="card"><h3>Festività</h3><p>Nazionali e del tuo santo patrono, già nel calendario.</p></div>
+<section class="ingresso" aria-labelledby="titolo">
+  <div class="pezzi" aria-hidden="true">
+    <span class="pezzo p1"><span class="pillola">Entrata <b>8:47</b></span></span>
+    <span class="pezzo p2"><span class="tessera ferie">14</span></span>
+    <span class="pezzo p4"><span class="pillola uscita">Uscita <b>17:42</b></span></span>
   </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Per chi è</h2>
-  <p>Per chi lavora da dipendente in Italia e vuole sapere, senza fare conti su un foglio, quanti giorni liberi gli restano e a che ora può andare a casa. Non serve che la tua azienda la adotti: è tua.</p>
-</div></section>
-
-<section class="alt"><div class="wrap">
-  <h2>Perché è diversa</h2>
-  <ul class="points">
-    <li><strong>Guarda al tuo tempo, non alla busta paga.</strong>Il centro di Uscio sono i giorni che ti restano e l'ora in cui esci.</li>
-    <li><strong>I residui non si perdono tra un anno e l'altro.</strong>Il riporto è automatico.</li>
-    <li><strong>I tuoi dati restano tuoi.</strong>Niente registrazione, niente pubblicità, niente server: Uscio funziona anche offline.</li>
-  </ul>
-</div></section>
-
-<section><div class="wrap">
-  <div class="privacy-box">
-    <h2>Privacy in breve</h2>
-    <p>Uscio non raccoglie dati personali. Quello che inserisci resta sul tuo telefono e non viene inviato a noi né a nessun altro.</p>
-    <p><a href="/privacy/">Leggi la privacy policy</a></p>
+  <div class="porta">
+    <h1 class="scena" id="titolo">
+      <span class="anta"><span class="riga">Gestisci</span> <span class="riga">il dentro.</span></span>
+      <span class="vano"><span class="riga">Goditi</span> <span class="riga">il fuori.</span></span>
+    </h1>
+    <div class="lama" aria-hidden="true"></div>
   </div>
-</div></section>
+  <div class="accanto">
+    <p class="sotto">Uscio tiene il conto di ferie, permessi e ore di lavoro, e ti dice a che ora puoi andare a casa.</p>
+    <p class="nota">Tutto resta sul tuo telefono, senza account e senza pubblicità.</p>
+    <div class="azioni">
+      <button class="timbra" type="button" hidden>Timbra l'uscita</button>
+      <p class="presto">Presto su Google Play</p>
+    </div>
+    <p class="esito" aria-live="polite"></p>
+    <div class="rientro" hidden>
+      <button class="torna" type="button">Torna dentro</button>
+      <div class="conferma" role="group" aria-labelledby="domanda" hidden>
+        <p id="domanda">Sicuro di voler tornare dentro?</p>
+        <div class="scelte">
+          <button class="resta" type="button">No, resto fuori</button>
+          <button class="rientra" type="button">Sì, torno dentro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="giornata" id="cosa-fa" aria-labelledby="h-giornata">
+  <div class="cornice">
+    <h2 id="h-giornata">La giornata di lavoro, con i conti già fatti.</h2>
+    <div class="giorno">
+      <div class="orologio" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle class="quadrante" cx="100" cy="100" r="94"/><path class="tacche" d="M100 14v14M186 100h-14M100 186v-14M14 100h14"/><path class="ore" d="M100 100V54"/><path class="minuti" d="M100 100V30"/><circle class="perno" cx="100" cy="100" r="6"/></svg>
+        <span class="lettura">8:47</span>
+      </div>
+      <ol class="orari">
+        <li data-ora="8:47"><span class="quando">8:47</span><div><h3>Entri</h3><p>Segni l'ora di entrata e la pausa. Uscio calcola a che ora puoi uscire.</p></div></li>
+        <li data-ora="13:00"><span class="quando">13:00</span><div><h3>Pausa pranzo</h3><p>Un timer ti avvisa quando la pausa finisce.</p></div></li>
+        <li data-ora="17:42"><span class="quando">17:42</span><div><h3>Puoi uscire</h3><p>Uscio ti avvisa quando è il momento.</p></div></li>
+        <li data-ora="18:07"><span class="quando">18:07</span><div><h3>Esci più tardi</h3><p>Straordinari e recuperi finiscono nella banca ore, sempre in pari.</p></div></li>
+        <li data-ora="Venerdì"><span class="quando">Venerdì</span><div><h3>Lavori da casa</h3><p>Tieni il conto dei giorni in smart working e vedi quando superi i limiti che hai impostato.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="soglia">
+<div class="esterno">
+  <section class="tempo" aria-labelledby="h-tempo">
+    <div class="cornice">
+      <h2 id="h-tempo" class="al-sole">Il tempo libero che ti resta, anno per anno.</h2>
+      <p class="esempio al-sole">Ti restano 14 giorni di ferie, 22 ore di permessi e 32 ore di <span class="unito">ex-festività</span>.</p>
+      <p class="didascalia">Un esempio di quello che ti mostra Uscio.</p>
+      <ul class="liberi">
+        <li><h3>Ferie, permessi ed ex-festività</h3><p>Vedi quanto ti resta, in ore o in giorni.</p></li>
+        <li><h3>Riporto automatico</h3><p>I residui passano da soli all'anno dopo, e puoi sempre correggerli a mano.</p></li>
+        <li><h3>Festività</h3><p>Nazionali e del tuo santo patrono, già nel calendario.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dati" aria-labelledby="h-dati">
+    <div class="cornice">
+      <div class="chiusa">
+        <h2 id="h-dati">Uscio fa uscire te, non i tuoi dati.</h2>
+        <p>Non serve registrarsi e non c'è pubblicità. Quello che inserisci resta sul tuo telefono e non viene inviato a noi né a nessun altro. Funziona anche offline.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chiusura" aria-labelledby="h-chi">
+    <div class="cornice">
+      <h2 id="h-chi" class="al-sole">Per chi lavora da dipendente in Italia.</h2>
+      <p>Per chi vuole sapere, senza fare conti su un foglio, quanti giorni liberi gli restano e a che ora può andare a casa. Non serve che la tua azienda la adotti: è tua.</p>
+      <p class="arrivo">Uscio arriva presto su Google Play. Per domande e suggerimenti scrivi a <a href="mailto:contatti@uscio.app">contatti@uscio.app</a>.</p>
+    </div>
+  </section>
+</div>
+</div>
 </main>
 
-<footer><div class="wrap">
-  Uscio è un progetto di Fabrizio Mazzei · <a href="/privacy/">Privacy</a> · <a href="mailto:contatti@uscio.app">contatti@uscio.app</a>
-</div></footer>
+<footer class="piede">
+  <div class="cornice">
+    <p>Uscio è un progetto di Fabrizio Mazzei</p>
+    <nav aria-label="Link utili"><a href="/privacy/">Privacy</a><a href="mailto:contatti@uscio.app">contatti@uscio.app</a></nav>
+  </div>
+</footer>
 </body>
 </html>
