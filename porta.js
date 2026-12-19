@@ -1,10 +1,10 @@
 /* Uscio, la home che si muove.
    - La porta si socchiude all'arrivo, si apre di più avvicinando il mouse o scorrendo.
    - Dietro alla porta c'è un fondo a puntini: il mouse ci lascia un solco che si richiude, un tocco lo increspa.
-     Più giù i puntini continuano e diventano i giorni dell'anno (anno.js).
+     Più giù i puntini continuano (puntini.js) e diventano i giorni del mese (mese.js) e dell'anno (anno.js).
    - "Timbra l'uscita": la porta si spalanca, l'aria del fuori spazza via i puntini e la luce calda
      riempie la pagina. Per rientrare bisogna confermare.
-   - Scorrendo la giornata passano le ore; nella zona al sole le ombre girano come se si muovesse il sole. */
+   - Scorrendo la giornata passano le ore; sul titolo al sole, vicino al telefono, le ombre girano come se si muovesse il sole. */
 (() => {
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s);
@@ -93,6 +93,8 @@
     return `${Math.floor(tot / 60) % 24}:${String(tot % 60).padStart(2, '0')}`;
   };
 
+  const meseSotto = document.querySelector('.mese');
+  let giornoPrima = '';
   function scorriGiornata() {
     if (!orari || !giornata) return;
     const r = orari.getBoundingClientRect();
@@ -101,7 +103,12 @@
     const fine = r.height - 34;
     const y = Math.min(fine, Math.max(inizio, linea - r.top));
     const avanzamento = (y - inizio) / (fine - inizio);
-    giornata.style.setProperty('--giorno', avanzamento.toFixed(4));
+    const giornoOra = avanzamento.toFixed(4);
+    if (giornoOra !== giornoPrima) {
+      giornoPrima = giornoOra;
+      giornata.style.setProperty('--giorno', giornoOra);
+      if (meseSotto) meseSotto.style.setProperty('--caldo', giornoOra); // il mese, sotto, parte con la stessa luce
+    }
 
     // Le righe passate si accendono; l'orologio segna l'ora tra una riga e l'altra
     const scarto = largo.matches ? 37 : 31;
@@ -189,8 +196,8 @@
   let x0 = new Float32Array(0), y0 = x0, dx = x0, dy = x0, vx = x0, vy = x0;
   let fondoGiro = 0, tempo = 0, inMoto = 0, livelli = [];
   let traccia = []; // dove è passato il mouse dall'ultimo fotogramma (null = è uscito dalla zona)
-  // Sotto l'ingresso i puntini continuano nella sezione dell'anno: lì niente sfumatura (con il movimento ridotto sì)
-  const continua = () => !!document.querySelector('.anno') && !ridotto.matches;
+  // Sotto l'ingresso i puntini continuano nella giornata: lì niente sfumatura (con il movimento ridotto sì)
+  const continua = () => !!document.querySelector('.giornata') && !ridotto.matches;
   const onde = [];
 
   function costruisci() {

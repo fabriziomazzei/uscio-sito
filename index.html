@@ -24,7 +24,11 @@
 <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/porta.js" defer></script>
+<script src="/puntini.js" defer></script>
+<script src="/mese.js" defer></script>
 <script src="/anno.js" defer></script>
+<script src="/tutto.js" defer></script>
+<script src="/finale.js" defer></script>
 </head>
 <body class="home">
 <header class="testa">
@@ -62,7 +66,61 @@
   </div>
 </section>
 
-<section class="anno" id="cosa-fa" aria-labelledby="h-anno">
+<section class="giornata" id="cosa-fa" aria-labelledby="h-giornata">
+  <div class="cornice">
+    <h2 id="h-giornata">Ogni giorno esci all'ora giusta.</h2>
+    <div class="giorno">
+      <div class="orologio" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle class="quadrante" cx="100" cy="100" r="94"/><path class="tacche" d="M100 14v14M186 100h-14M100 186v-14M14 100h14"/><path class="ore" d="M100 100V54"/><path class="minuti" d="M100 100V30"/><circle class="perno" cx="100" cy="100" r="6"/></svg>
+        <span class="lettura">8:47</span>
+      </div>
+      <ol class="orari">
+        <li data-ora="8:47"><span class="quando">8:47</span><div><h3>Entri</h3><p>Segni l'entrata e Uscio calcola subito a che ora puoi uscire, pausa compresa.</p></div></li>
+        <li data-ora="13:00"><span class="quando">13:00</span><div><h3>Pausa pranzo</h3><p>Goditi il pranzo senza guardare l'orologio: un timer ti avvisa quando la pausa finisce.</p></div></li>
+        <li data-ora="17:42"><span class="quando">17:42</span><div><h3>Puoi uscire</h3><p>Una notifica ti dice che è ora di andare, senza un minuto in più.</p></div></li>
+        <li data-ora="18:07"><span class="quando">18:07</span><div><h3>Esci più tardi</h3><p>Segni i minuti in più: finiscono nella banca ore e te li ritrovi quando ti servono.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="mese" aria-labelledby="h-mese">
+  <div class="palco">
+    <div class="calendario" aria-hidden="true"></div>
+    <div class="racconto">
+      <div class="capitoli">
+        <div class="capitolo">
+          <p class="stagione">Questo mese</p>
+          <h2 id="h-mese">Sai sempre a che punto sei del mese.</h2>
+          <p>Le feste sono già segnate e oggi è in verde. Il resto lo segni tu: smart working, permessi, ferie e minuti in più.</p>
+        </div>
+        <div class="capitolo">
+          <p class="stagione">Venerdì</p>
+          <h3>Il venerdì lavori da casa.</h3>
+          <p>Segni i giorni in smart working e Uscio li conta per te. Se imposti un limite, ti avvisa quando lo superi.</p>
+        </div>
+        <div class="capitolo">
+          <p class="stagione">Martedì</p>
+          <h3>Esci prima per una visita.</h3>
+          <p>Segni due ore di permesso sul giorno giusto e il saldo si aggiorna da solo.</p>
+        </div>
+        <div class="capitolo">
+          <p class="stagione">18:07</p>
+          <h3>I minuti in più non si perdono.</h3>
+          <p>Le sere che esci più tardi segni i minuti in più: finiscono nella banca ore, insieme a quelli dell'anno prima.</p>
+        </div>
+        <div class="capitolo">
+          <p class="stagione">Il ponte</p>
+          <h3>Un giorno di ferie al posto giusto.</h3>
+          <p data-ponte>Le feste sono già segnate, così vedi subito dove un giorno di ferie ti regala un ponte.</p>
+        </div>
+      </div>
+      <p class="conto" aria-hidden="true"><span class="conto-su">Smart working</span> <span class="conto-n">0</span> <span class="conto-giorni">giorni su 10</span><span class="conto-nota">Esempio sul mese in corso.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="anno" aria-labelledby="h-anno">
   <div class="palco">
     <div class="velo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="calendario" aria-hidden="true"></div>
@@ -104,48 +162,133 @@
   </div>
 </section>
 
-<section class="giornata" id="giornata" aria-labelledby="h-giornata">
-  <div class="cornice">
-    <h2 id="h-giornata">Ogni giorno esci all'ora giusta.</h2>
-    <div class="giorno">
-      <div class="orologio" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><circle class="quadrante" cx="100" cy="100" r="94"/><path class="tacche" d="M100 14v14M186 100h-14M100 186v-14M14 100h14"/><path class="ore" d="M100 100V54"/><path class="minuti" d="M100 100V30"/><circle class="perno" cx="100" cy="100" r="6"/></svg>
-        <span class="lettura">8:47</span>
+<section class="tutto" aria-labelledby="h-tutto">
+  <div class="tutto-palco">
+    <div class="luce" aria-hidden="true"></div>
+    <h2 id="h-tutto" class="al-sole">Tutto questo sta in un'app.</h2>
+    <div class="telefono" aria-hidden="true">
+      <div class="schermo">
+        <div class="app">
+          <div class="app-stato"><span>17:30</span><span class="app-segnali"><i></i><i></i><i></i></span></div>
+          <div class="app-testa"><span class="app-nome">Uscio</span><span class="app-anno">‹ <b data-app="anno">2026</b> ›</span></div>
+          <div class="app-riquadro">
+            <p class="app-et">Oggi</p>
+            <p class="app-grande">Esci alle <b>17:42</b></p>
+            <div class="app-barra"><span></span></div>
+          </div>
+          <div class="app-riquadro">
+            <p class="app-et">Prossimo giorno libero</p>
+            <p class="app-media" data-app="tra">Tra 3 giorni</p>
+            <p class="app-piccolo" data-app="quando">Ferie</p>
+            <p class="app-piccolo" data-app="fila">4 giorni liberi di fila</p>
+          </div>
+          <div class="app-riquadro">
+            <p class="app-et">Ti restano nel <span data-app="anno">2026</span></p>
+            <div class="app-saldi"><p><span>Ferie</span><b>152 h</b></p><p><span>Permessi</span><b data-app="permessi">102 h</b></p><p><span>Banca ore</span><b data-app="banca">+2:20</b></p></div>
+          </div>
+          <div class="app-riquadro app-cal">
+            <p class="app-et" data-app="mese">Il mese</p>
+            <div class="app-mese"></div>
+          </div>
+          <div class="app-nav"><span>Dashboard</span><span>Uscita</span><span>Saldi</span><span>Impostazioni</span></div>
+        </div>
       </div>
-      <ol class="orari">
-        <li data-ora="8:47"><span class="quando">8:47</span><div><h3>Entri</h3><p>Segni l'entrata e Uscio calcola subito a che ora puoi uscire, pausa compresa.</p></div></li>
-        <li data-ora="13:00"><span class="quando">13:00</span><div><h3>Pausa pranzo</h3><p>Goditi il pranzo senza guardare l'orologio: un timer ti avvisa quando la pausa finisce.</p></div></li>
-        <li data-ora="17:42"><span class="quando">17:42</span><div><h3>Puoi uscire</h3><p>Una notifica ti dice che è ora di andare, senza un minuto in più.</p></div></li>
-        <li data-ora="18:07"><span class="quando">18:07</span><div><h3>Esci più tardi</h3><p>I minuti in più finiscono nella banca ore e te li ritrovi quando ti servono.</p></div></li>
-        <li data-ora="Venerdì"><span class="quando">Venerdì</span><div><h3>Lavori da casa</h3><p>Conti i giorni in smart working e vedi subito quando superi i limiti che hai impostato.</p></div></li>
-      </ol>
     </div>
+    <p class="lead">L'orario di oggi, il mese e l'anno stanno nel tuo telefono. Niente fogli Excel, niente conti a mano.</p>
   </div>
 </section>
 
-<div class="soglia">
-<div class="esterno">
-  <section class="dati" aria-labelledby="h-dati">
-    <div class="cornice">
-      <h2 id="h-dati" class="al-sole">Uscio fa uscire te, non i tuoi dati.</h2>
+<section class="dati" aria-labelledby="h-dati">
+  <div class="cornice">
+    <div class="dati-testo">
+      <h2 id="h-dati">Uscio fa uscire te, non i tuoi dati.</h2>
       <p class="lead">Quello che inserisci resta sul tuo telefono e non arriva a noi.</p>
-      <ul class="fatti">
-        <li><h3>Niente account</h3><p>Apri l'app e la usi. Nessuna email, nessuna password.</p></li>
-        <li><h3>Niente pubblicità</h3><p>Nessun banner tra te e i tuoi conti.</p></li>
-        <li><h3>Anche offline</h3><p>Funziona senza campo, in metropolitana o in un capannone.</p></li>
-      </ul>
     </div>
-  </section>
+    <svg class="scena-dati" viewBox="0 0 520 380" aria-hidden="true">
+      <defs><radialGradient id="dati-sole"><stop offset="0" stop-color="#FFE7A0"/><stop offset=".55" stop-color="#FFEBB5" stop-opacity=".7"/><stop offset="1" stop-color="#FFEBB5" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="396" cy="214" r="176" fill="url(#dati-sole)"/>
+      <rect x="34" y="44" width="240" height="294" rx="6" fill="#EEF2EF"/>
+      <path d="M58 72h64M58 88h40" stroke="#17221C" stroke-opacity=".12" stroke-width="6" stroke-linecap="round"/>
+      <rect x="112" y="128" width="110" height="210" fill="#DCE6E8"/>
+      <g class="dati-puntini">
+        <circle cx="128" cy="200" r="4.2" fill="#00843F"/><circle cx="141" cy="200" r="4.2" fill="#00843F"/><circle cx="154" cy="200" r="4.2" fill="#00843F"/><circle cx="167" cy="200" r="4.2" fill="#00843F"/><circle cx="180" cy="200" r="4.2" fill="#00843F"/><circle cx="193" cy="200" r="4.2" fill="#17221C" fill-opacity=".28"/><circle cx="206" cy="200" r="4.2" fill="#17221C" fill-opacity=".28"/>
+        <circle cx="128" cy="214" r="4.2" fill="#00843F"/><circle cx="141" cy="214" r="4.2" fill="#C8202B"/><circle cx="154" cy="214" r="4.2" fill="#00843F"/><circle cx="167" cy="214" r="4.2" fill="#00843F"/><circle cx="180" cy="214" r="4.2" fill="#00843F"/><circle cx="193" cy="214" r="4.2" fill="#17221C" fill-opacity=".28"/><circle cx="206" cy="214" r="4.2" fill="#17221C" fill-opacity=".28"/>
+        <circle cx="128" cy="228" r="4.2" fill="#00843F"/><circle cx="141" cy="228" r="4.2" fill="#00843F"/><circle cx="154" cy="228" r="4.2" fill="#00843F"/><circle cx="167" cy="228" r="4.2" fill="#E8960C"/><circle cx="180" cy="228" r="4.2" fill="#E8960C"/><circle cx="193" cy="228" r="4.2" fill="#17221C" fill-opacity=".28"/><circle cx="206" cy="228" r="4.2" fill="#17221C" fill-opacity=".28"/>
+        <circle cx="128" cy="242" r="4.2" fill="#00843F"/><circle cx="141" cy="242" r="4.2" fill="#00843F"/><circle cx="154" cy="242" r="4.2" fill="#00843F"/><circle cx="167" cy="242" r="4.2" fill="#00843F"/><circle cx="180" cy="242" r="4.2" fill="#00843F"/><circle cx="193" cy="242" r="4.2" fill="#17221C" fill-opacity=".28"/><circle cx="206" cy="242" r="4.2" fill="#17221C" fill-opacity=".28"/>
+        <circle cx="128" cy="256" r="4.2" fill="#00843F" fill-opacity=".45"/><circle cx="141" cy="256" r="4.2" fill="#00843F" fill-opacity=".45"/><circle cx="154" cy="256" r="4.2" fill="#00843F" fill-opacity=".45"/>
+      </g>
+      <path class="dati-anta" d="M112 128H222V338H112Z" fill="#00843F"/>
+      <circle class="dati-maniglia" cx="211" cy="236" r="4.5" fill="#FFC94D"/>
+      <path d="M0 338H520" stroke="#17221C" stroke-opacity=".16" stroke-width="2"/>
+      <ellipse class="dati-luce" cx="372" cy="340" rx="122" ry="9" fill="#FFC94D" fill-opacity=".55"/>
+      <g class="dati-chi" stroke="#17221C" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle cx="356" cy="194" r="15" fill="#17221C" stroke="none"/>
+        <path d="M353 220 344 272" stroke-width="22"/>
+        <path d="M344 276 366 330M344 276 322 328" stroke-width="13"/>
+        <path d="M351 228 374 256M351 228 328 254" stroke-width="10"/>
+      </g>
+    </svg>
+    <ul class="fatti">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="11" width="30" height="26" rx="5" fill="#EEF2EF" stroke="#17221C" stroke-width="2"/><path d="M15 21h18M15 28h12" stroke="#17221C" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/><path d="M8 40 40 8" stroke="#C8202B" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Niente account</h3><p>Apri l'app e la usi. Nessuna email, nessuna password.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20h7l15-8v24l-15-8h-7z" fill="#FFEBB5" stroke="#17221C" stroke-width="2" stroke-linejoin="round"/><path d="M14 28l3 9h5l-3-9" fill="none" stroke="#17221C" stroke-width="2" stroke-linejoin="round"/><path d="M8 40 40 8" stroke="#C8202B" stroke-width="2.5" stroke-linecap="round"/></svg><h3>Niente pubblicità</h3><p>Nessun banner tra te e i tuoi conti.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38v-4M17 38v-9M25 38v-14M33 38v-19" stroke="#17221C" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"/><path d="M9 38v-4" stroke="#17221C" stroke-width="4" stroke-linecap="round"/><path d="M28 13l5 5 9-10" fill="none" stroke="#00843F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Anche offline</h3><p>Funziona senza campo, in metropolitana o in un capannone.</p></li>
+    </ul>
+  </div>
+</section>
 
-  <section class="chiusura" aria-labelledby="h-chi">
-    <div class="cornice">
-      <h2 id="h-chi" class="al-sole">Per chi lavora da dipendente in Italia.</h2>
-      <p class="lead">Non serve che la tua azienda la adotti: la scarichi, inserisci il tuo orario e da lì i conti li fa Uscio.</p>
-      <p class="arrivo">Uscio arriva presto su Google Play. Per domande e suggerimenti scrivi a <a href="mailto:contatti@uscio.app">contatti@uscio.app</a>.</p>
-    </div>
-  </section>
-</div>
-</div>
+<section class="chiusura" aria-labelledby="h-chi">
+  <div class="cornice">
+    <h2 id="h-chi">Per chi lavora da dipendente in Italia.</h2>
+    <p class="lead">Non serve che la tua azienda la adotti: la scarichi, inserisci il tuo orario e da lì i conti li fa Uscio.</p>
+    <p class="arrivo">Uscio arriva presto su Google Play. Per domande e suggerimenti scrivi a <a href="mailto:contatti@uscio.app">contatti@uscio.app</a>.</p>
+  </div>
+  <div class="strada">
+    <svg viewBox="0 0 1000 250" aria-hidden="true">
+      <g class="edificio">
+        <rect x="24" y="30" width="170" height="206" fill="#DCE6E8"/>
+        <path d="M42 48h24v18H42zM80 48h24v18H80zM118 48h24v18h-24zM156 48h24v18h-24zM42 82h24v18H42zM80 82h24v18H80zM118 82h24v18h-24zM156 82h24v18h-24zM42 116h24v18H42zM80 116h24v18H80zM118 116h24v18h-24zM156 116h24v18h-24zM42 150h24v18H42zM156 150h24v18h-24z" fill="#fff" fill-opacity=".8"/>
+        <rect class="vano" x="92" y="182" width="34" height="54" fill="#FFC94D"/>
+        <rect class="anta" x="92" y="182" width="34" height="54" fill="#00843F"/>
+      </g>
+      <g class="edificio">
+        <path d="M214 236V140l52-26v26l52-26v26l52-26v26l52-26v122z" fill="#DDEFD7"/>
+        <path d="M214 140l52-26v26zM266 140l52-26v26zM318 140l52-26v26zM370 140l52-26v26z" fill="#17221C" fill-opacity=".1"/>
+        <rect x="330" y="168" width="76" height="68" fill="#EEF2EF"/>
+        <path d="M330 180h76M330 192h76M330 204h76M330 216h76M330 228h76" stroke="#17221C" stroke-opacity=".16" stroke-width="2"/>
+        <rect class="vano" x="250" y="182" width="34" height="54" fill="#FFC94D"/>
+        <rect class="anta" x="250" y="182" width="34" height="54" fill="#00843F"/>
+      </g>
+      <g class="edificio">
+        <rect x="442" y="104" width="150" height="132" fill="#F5D6AE"/>
+        <rect x="458" y="116" width="118" height="18" rx="3" fill="#fff" fill-opacity=".75"/>
+        <path d="M452 144h21v20h-21zM494 144h21v20h-21zM536 144h21v20h-21z" fill="#00843F"/>
+        <path d="M473 144h21v20h-21zM515 144h21v20h-21zM557 144h21v20h-21z" fill="#fff"/>
+        <rect x="456" y="176" width="66" height="44" fill="#fff" fill-opacity=".75"/>
+        <rect class="vano" x="538" y="182" width="34" height="54" fill="#FFC94D"/>
+        <rect class="anta" x="538" y="182" width="34" height="54" fill="#00843F"/>
+      </g>
+      <g class="edificio">
+        <rect x="612" y="80" width="140" height="156" fill="#FFEBB5"/>
+        <rect x="668" y="92" width="28" height="28" rx="4" fill="#fff"/>
+        <path d="M678 96h8v20h-8zM672 102h20v8h-20z" fill="#00843F"/>
+        <path d="M628 132h26v22h-26zM710 132h26v22h-26zM628 168h26v22h-26zM710 168h26v22h-26z" fill="#fff" fill-opacity=".8"/>
+        <rect class="vano" x="665" y="182" width="34" height="54" fill="#FFC94D"/>
+        <rect class="anta" x="665" y="182" width="34" height="54" fill="#00843F"/>
+      </g>
+      <g class="edificio">
+        <path d="M770 102 872 60 974 102z" fill="#17221C" fill-opacity=".14"/>
+        <rect x="780" y="102" width="184" height="134" fill="#E8E1D3"/>
+        <circle cx="872" cy="86" r="10" fill="#fff"/>
+        <path d="M872 86v-6M872 86l4 3" stroke="#17221C" stroke-width="2" stroke-linecap="round"/>
+        <path d="M796 118h24v22h-24zM830 118h24v22h-24zM890 118h24v22h-24zM924 118h24v22h-24zM796 156h24v22h-24zM924 156h24v22h-24z" fill="#fff" fill-opacity=".8"/>
+        <rect class="vano" x="852" y="178" width="40" height="58" fill="#FFC94D"/>
+        <rect class="anta" x="852" y="178" width="40" height="58" fill="#00843F"/>
+      </g>
+      <path class="luci" d="M92 236h34l16 14H76zM250 236h34l16 14h-66zM538 236h34l16 14h-66zM665 236h34l16 14h-66zM852 236h40l16 14h-72z" fill="#FFC94D"/>
+      <path d="M0 236H1000" stroke="#17221C" stroke-opacity=".18" stroke-width="2"/>
+    </svg>
+  </div>
+</section>
 </main>
 
 <footer class="piede">

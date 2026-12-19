@@ -1,5 +1,5 @@
-/* Uscio, l'anno che passa (la sezione sotto l'ingresso).
-   - Il fondo a puntini dell'ingresso continua qui, file e colonne allineate.
+/* Uscio, l'anno che passa (la sezione dopo il mese).
+   - Il fondo a puntini continua qui dal mese, file e colonne allineate.
    - Scorrendo, i puntini si raccolgono nei giorni del 2027, da gennaio a dicembre.
    - Poi l'anno passa: i giorni alle spalle diventano verdi, le feste sono rosse, le ferie prese gialle
      e il conto delle ferie scende. Ogni stagione entra da sinistra con il suo colore, i testi salgono dal basso.
@@ -20,7 +20,14 @@
   const contoNota = anno.querySelector('.conto-nota');
   const ridotto = matchMedia('(prefers-reduced-motion: reduce)');
   const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-  root.classList.add('anno-vivo');
+  anno.classList.add('vivo');
+  // La sezione si allunga di un multiplo del passo dei puntini (24 px): quando il palco riparte, la griglia è al passo con la sezione dopo
+  const allunga = () => {
+    const h = palco.offsetHeight;
+    if (h) anno.style.setProperty('height', `${h + Math.round(4.2 * h / 24) * 24}px`);
+  };
+  allunga();
+  new ResizeObserver(allunga).observe(palco);
 
   /* ---------- Il calendario ---------- */
   const ANNO = 2027;
@@ -122,7 +129,8 @@
   let area = null, firma = ''; // il riquadro dell'ultimo disegno e lo stato disegnato (per non rifare lavoro inutile)
 
   function costruisci() {
-    const w = palco.clientWidth, h = palco.clientHeight, alto = ingresso.clientHeight;
+    // quanto è lontano l'anno dall'inizio dell'ingresso: la griglia riparte al passo (sopra ci sono la giornata e il mese)
+    const w = palco.clientWidth, h = palco.clientHeight, alto = Math.round(anno.getBoundingClientRect().top - ingresso.getBoundingClientRect().top);
     const pr = palco.getBoundingClientRect(), br = scatola.getBoundingClientRect();
     const b = { x: br.left - pr.left, y: br.top - pr.top, w: br.width, h: br.height };
     const nuova = [w, h, alto, b.x, b.y, b.w, b.h].map(Math.round).join();
@@ -134,7 +142,7 @@
     tela.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     W = w; H = h;
-    // La griglia continua quella dell'ingresso: stesse colonne, e le file ripartono dove quelle finiscono
+    // La griglia continua quella dell'ingresso: stesse colonne, e le file al passo
     colonne = Math.floor(w / PASSO) + 1;
     ox = (w - (colonne - 1) * PASSO) / 2;
     fase = (((PASSO / 2 - alto) % PASSO) + PASSO) % PASSO;
@@ -443,6 +451,7 @@
   const ro = new ResizeObserver(() => costruisci());
   ro.observe(palco);
   ro.observe(ingresso);
+  if (anno.closest('main')) ro.observe(anno.closest('main')); // se cambia l'altezza di una sezione sopra
   addEventListener('scroll', () => { if (visibile) richiedi(); }, { passive: true });
   new MutationObserver(() => {
     const a = root.dataset.stato === 'fuori' ? 0 : 1;
