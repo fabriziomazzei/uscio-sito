@@ -246,15 +246,7 @@ html[data-stato="fuori"] .tutto-tela{opacity:0}
 .dati h2,.chiusura h2{font-size:clamp(30px,3.4vw,50px);line-height:1.05;font-weight:700;font-stretch:118%;letter-spacing:-.02em}
 main section.dati{padding-top:clamp(40px,6vw,88px)}
 .dati .cornice{display:grid;gap:clamp(20px,4vw,40px)}
-.scena-dati{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible}
-.dati-anta,.dati-maniglia{transition:none}
-.dati-chi{transition:transform 1.7s cubic-bezier(.25,.7,.25,1) .25s,opacity .5s ease .25s}
-.dati-luce{transition:opacity 1.2s ease .5s}
-.scena-dati.attesa .dati-chi{transform:translateX(-168px);opacity:0}
-.scena-dati.attesa .dati-luce{opacity:0}
-.dati-puntini circle{transform-box:fill-box;transform-origin:center}
-.scena-dati.vista .dati-puntini circle{animation:resta .5s ease-in-out .9s 2 alternate}
-@keyframes resta{to{transform:translateX(2px)}}
+.scena-dati{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
 /* I dati restano sul telefono: tre fatti in colonna */
 .fatti{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin:clamp(40px,5vw,60px) 0 0;padding:0;list-style:none}
 .fatti li{padding-top:16px;border-top:2px solid var(--inchiostro)}
@@ -419,6 +411,4 @@ html.documento .piede{background:#fff}
   .velo span.su{opacity:1}
   .vivo .capitolo,.vivo .capitolo.passato,.vivo .capitolo.attivo{transform:none;transition:opacity .3s ease}
   .conto.cambia .conto-n{animation:none}
-  .dati-chi,.dati-luce{transition:none}
-  .scena-dati.vista .dati-puntini circle{animation:none}
 }
