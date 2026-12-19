@@ -3,6 +3,7 @@
    - Poi il giallo si stringe fino a diventare lo schermo di un telefono e i puntini ci scorrono dentro come in un vortice.
      Lì dentro si accende l'app:
      l'orario di oggi, il prossimo giorno libero, i saldi e il calendario del mese che hai appena visto (da mese.js).
+   - Accanto al telefono arrivano poi le frasi chiave, una alla volta: ognuna accende nell'app la parte di cui parla.
    L'app qui è disegnata con l'HTML: è un segnaposto finché non ci sarà una schermata vera.
    Con il movimento ridotto, o senza JavaScript, il telefono è già lì con l'app accesa. */
 (() => {
@@ -147,14 +148,34 @@
   }
 
   // Le tappe, sullo scroll a palco fermo (p da 0 a 1): il fondo si scalda, poi la luce e i puntini
-  // scorrono nello schermo del telefono, poi compaiono il telefono, l'app e il testo
+  // scorrono nello schermo del telefono, poi compaiono il telefono, l'app e il testo (fino a P0);
+  // dopo arrivano le frasi, una ogni PASSO_F, e verso la fine l'app torna tutta accesa
   const tratto = (p, da, a) => limita((p - da) / (a - da));
+  const app = schermo.querySelector('.app');
+  const frasi = [...palco.querySelectorAll('.frasi li')];
+  const P0 = 0.55, FRASI_DA = 0.58, PASSO_F = 0.09, TUTTA = 0.96;
+  let statoFrasi = '';
+  function leFrasi(p) {
+    const k = p < FRASI_DA ? -1 : Math.min(frasi.length - 1, Math.floor((p - FRASI_DA) / PASSO_F));
+    const mira = k >= 0 && p < TUTTA ? frasi[k].dataset.parte : '';
+    const stato = `${k}|${mira}`;
+    if (stato === statoFrasi) return;
+    statoFrasi = stato;
+    frasi.forEach((li, i) => { li.classList.toggle('su', i <= k); li.classList.toggle('ora', i === k); });
+    palco.classList.toggle('frasi-su', k >= 0);
+    if (app) {
+      app.classList.toggle('mira', !!mira);
+      app.querySelectorAll('[data-parte]').forEach((el) => el.classList.toggle('acceso', el.dataset.parte === mira));
+    }
+  }
   function aggiorna() {
     giro = 0;
     if (!R) misura();
     const r = sezione.getBoundingClientRect();
     const corsa = r.height - palco.offsetHeight;
-    const p = corsa > 0 ? limita(-r.top / corsa) : 0;
+    const pt = corsa > 0 ? limita(-r.top / corsa) : 0;
+    leFrasi(pt);
+    const p = limita(pt / P0);
     const w = morbido(tratto(p, 0, 0.18)), q = tratto(p, 0.2, 0.66), c = morbido(q);
     const su = R.t * c, dx = R.r * c, giu = R.b * c, sx = R.l * c;
     // gli angoli si arrotondano presto, in proporzione: la luce prende subito la forma di uno schermo

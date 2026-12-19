@@ -367,7 +367,7 @@
   addEventListener('DOMContentLoaded', () => {
     if (!('IntersectionObserver' in window)) return;
     const tele = new Map();
-    document.querySelectorAll('.sfondo, .fondo-tela, .mese-tela, .anno-tela, .tutto-tela').forEach((t) => {
+    document.querySelectorAll('.sfondo, .fondo-tela, .mese-tela, .anno-tela, .tutto-tela, .porte-tela').forEach((t) => {
       const s = t.closest('section');
       if (!s) return;
       if (!tele.has(s)) tele.set(s, []);

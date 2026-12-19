@@ -86,36 +86,19 @@
 
 <section class="mese" aria-labelledby="h-mese">
   <div class="palco">
-    <div class="calendario" aria-hidden="true"></div>
-    <div class="racconto">
-      <div class="capitoli">
-        <div class="capitolo">
-          <p class="stagione">Questo mese</p>
-          <h2 id="h-mese">Sai sempre a che punto sei del mese.</h2>
-          <p>Le feste sono già segnate e oggi è in verde. Il resto lo segni tu: smart working, permessi, ferie e minuti in più.</p>
-        </div>
-        <div class="capitolo">
-          <p class="stagione">Venerdì</p>
-          <h3>Il venerdì lavori da casa.</h3>
-          <p>Segni i giorni in smart working e Uscio li conta per te. Se imposti un limite, ti avvisa quando lo superi.</p>
-        </div>
-        <div class="capitolo">
-          <p class="stagione">Martedì</p>
-          <h3>Esci prima per una visita.</h3>
-          <p>Segni due ore di permesso sul giorno giusto e il saldo si aggiorna da solo.</p>
-        </div>
-        <div class="capitolo">
-          <p class="stagione">18:07</p>
-          <h3>I minuti in più non si perdono.</h3>
-          <p>Le sere che esci più tardi segni i minuti in più: finiscono nella banca ore, insieme a quelli dell'anno prima.</p>
-        </div>
-        <div class="capitolo">
-          <p class="stagione">Il ponte</p>
-          <h3>Un giorno di ferie al posto giusto.</h3>
-          <p data-ponte>Le feste sono già segnate, così vedi subito dove un giorno di ferie ti regala un ponte.</p>
-        </div>
-      </div>
-      <p class="conto" aria-hidden="true"><span class="conto-su">Smart working</span> <span class="conto-n">0</span> <span class="conto-giorni">giorni su 10</span><span class="conto-nota">Esempio sul mese in corso.</span></p>
+    <h2 id="h-mese">Sai sempre a che punto sei del mese.</h2>
+    <div class="calendario" aria-hidden="true"><span class="sigillo"><svg viewBox="0 0 24 24"><path d="M6.5 12.4l3.7 3.7 7.4-8.1"/></svg></span></div>
+    <div class="resoconto">
+      <ul class="spunte">
+        <li data-strato="feste"><span class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.4l3.7 3.7 7.4-8.1"/></svg></span><span class="voce">Feste e weekend già segnati</span></li>
+        <li data-strato="presenze"><span class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.4l3.7 3.7 7.4-8.1"/></svg></span><span class="voce">I giorni di presenza</span></li>
+        <li data-strato="sw"><span class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.4l3.7 3.7 7.4-8.1"/></svg></span><span class="voce">Lo smart working, entro il tuo limite</span></li>
+        <li data-strato="permessi"><span class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.4l3.7 3.7 7.4-8.1"/></svg></span><span class="voce">I permessi a ore, con il saldo aggiornato</span></li>
+        <li data-strato="ferie"><span class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.4l3.7 3.7 7.4-8.1"/></svg></span><span class="voce">Le ferie, dove ti regalano un ponte</span></li>
+        <li data-strato="banca"><span class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.4l3.7 3.7 7.4-8.1"/></svg></span><span class="voce">I minuti in più, nella banca ore</span></li>
+      </ul>
+      <p class="controllo">Ogni mese, tutto sotto controllo.</p>
+      <p class="nota-mese">Esempio sul mese in corso.</p>
     </div>
   </div>
 </section>
@@ -170,19 +153,19 @@
       <div class="schermo">
         <div class="app">
           <div class="app-stato"><span>17:30</span><span class="app-segnali"><i></i><i></i><i></i></span></div>
-          <div class="app-testa"><span class="app-nome">Uscio</span><span class="app-anno">‹ <b data-app="anno">2026</b> ›</span></div>
-          <div class="app-riquadro">
+          <div class="app-testa"><span class="app-nome">Uscio</span><span class="app-anno" data-parte="anno">‹ <b data-app="anno">2026</b> ›</span></div>
+          <div class="app-riquadro" data-parte="oggi">
             <p class="app-et">Oggi</p>
             <p class="app-grande">Esci alle <b>17:42</b></p>
             <div class="app-barra"><span></span></div>
           </div>
-          <div class="app-riquadro">
+          <div class="app-riquadro" data-parte="libero">
             <p class="app-et">Prossimo giorno libero</p>
             <p class="app-media" data-app="tra">Tra 3 giorni</p>
             <p class="app-piccolo" data-app="quando">Ferie</p>
             <p class="app-piccolo" data-app="fila">4 giorni liberi di fila</p>
           </div>
-          <div class="app-riquadro">
+          <div class="app-riquadro" data-parte="saldi">
             <p class="app-et">Ti restano nel <span data-app="anno">2026</span></p>
             <div class="app-saldi"><p><span>Ferie</span><b>152 h</b></p><p><span>Permessi</span><b data-app="permessi">102 h</b></p><p><span>Banca ore</span><b data-app="banca">+2:20</b></p></div>
           </div>
@@ -194,7 +177,15 @@
         </div>
       </div>
     </div>
-    <p class="lead">L'orario di oggi, il mese e l'anno stanno nel tuo telefono. Niente fogli Excel, niente conti a mano.</p>
+    <div class="tutto-testo">
+      <p class="lead">L'orario di oggi, il mese e l'anno stanno nel tuo telefono. Niente fogli Excel, niente conti a mano.</p>
+      <ul class="frasi">
+        <li data-parte="oggi">Segni l'entrata e sai già a che ora esci.</li>
+        <li data-parte="libero">Vedi subito quanto manca al prossimo giorno libero.</li>
+        <li data-parte="saldi">Ferie, permessi e banca ore: sai sempre quanto ti resta.</li>
+        <li data-parte="anno">A gennaio i residui passano da soli all'anno nuovo.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -237,56 +228,14 @@
 </section>
 
 <section class="chiusura" aria-labelledby="h-chi">
-  <div class="cornice">
-    <h2 id="h-chi">Per chi lavora da dipendente in Italia.</h2>
-    <p class="lead">Non serve che la tua azienda la adotti: la scarichi, inserisci il tuo orario e da lì i conti li fa Uscio.</p>
-    <p class="arrivo">Uscio arriva presto su Google Play. Per domande e suggerimenti scrivi a <a href="mailto:contatti@uscio.app">contatti@uscio.app</a>.</p>
-  </div>
-  <div class="strada">
-    <svg viewBox="0 0 1000 250" aria-hidden="true">
-      <g class="edificio">
-        <rect x="24" y="30" width="170" height="206" fill="#DCE6E8"/>
-        <path d="M42 48h24v18H42zM80 48h24v18H80zM118 48h24v18h-24zM156 48h24v18h-24zM42 82h24v18H42zM80 82h24v18H80zM118 82h24v18h-24zM156 82h24v18h-24zM42 116h24v18H42zM80 116h24v18H80zM118 116h24v18h-24zM156 116h24v18h-24zM42 150h24v18H42zM156 150h24v18h-24z" fill="#fff" fill-opacity=".8"/>
-        <rect class="vano" x="92" y="182" width="34" height="54" fill="#FFC94D"/>
-        <rect class="anta" x="92" y="182" width="34" height="54" fill="#00843F"/>
-      </g>
-      <g class="edificio">
-        <path d="M214 236V140l52-26v26l52-26v26l52-26v26l52-26v122z" fill="#DDEFD7"/>
-        <path d="M214 140l52-26v26zM266 140l52-26v26zM318 140l52-26v26zM370 140l52-26v26z" fill="#17221C" fill-opacity=".1"/>
-        <rect x="330" y="168" width="76" height="68" fill="#EEF2EF"/>
-        <path d="M330 180h76M330 192h76M330 204h76M330 216h76M330 228h76" stroke="#17221C" stroke-opacity=".16" stroke-width="2"/>
-        <rect class="vano" x="250" y="182" width="34" height="54" fill="#FFC94D"/>
-        <rect class="anta" x="250" y="182" width="34" height="54" fill="#00843F"/>
-      </g>
-      <g class="edificio">
-        <rect x="442" y="104" width="150" height="132" fill="#F5D6AE"/>
-        <rect x="458" y="116" width="118" height="18" rx="3" fill="#fff" fill-opacity=".75"/>
-        <path d="M452 144h21v20h-21zM494 144h21v20h-21zM536 144h21v20h-21z" fill="#00843F"/>
-        <path d="M473 144h21v20h-21zM515 144h21v20h-21zM557 144h21v20h-21z" fill="#fff"/>
-        <rect x="456" y="176" width="66" height="44" fill="#fff" fill-opacity=".75"/>
-        <rect class="vano" x="538" y="182" width="34" height="54" fill="#FFC94D"/>
-        <rect class="anta" x="538" y="182" width="34" height="54" fill="#00843F"/>
-      </g>
-      <g class="edificio">
-        <rect x="612" y="80" width="140" height="156" fill="#FFEBB5"/>
-        <rect x="668" y="92" width="28" height="28" rx="4" fill="#fff"/>
-        <path d="M678 96h8v20h-8zM672 102h20v8h-20z" fill="#00843F"/>
-        <path d="M628 132h26v22h-26zM710 132h26v22h-26zM628 168h26v22h-26zM710 168h26v22h-26z" fill="#fff" fill-opacity=".8"/>
-        <rect class="vano" x="665" y="182" width="34" height="54" fill="#FFC94D"/>
-        <rect class="anta" x="665" y="182" width="34" height="54" fill="#00843F"/>
-      </g>
-      <g class="edificio">
-        <path d="M770 102 872 60 974 102z" fill="#17221C" fill-opacity=".14"/>
-        <rect x="780" y="102" width="184" height="134" fill="#E8E1D3"/>
-        <circle cx="872" cy="86" r="10" fill="#fff"/>
-        <path d="M872 86v-6M872 86l4 3" stroke="#17221C" stroke-width="2" stroke-linecap="round"/>
-        <path d="M796 118h24v22h-24zM830 118h24v22h-24zM890 118h24v22h-24zM924 118h24v22h-24zM796 156h24v22h-24zM924 156h24v22h-24z" fill="#fff" fill-opacity=".8"/>
-        <rect class="vano" x="852" y="178" width="40" height="58" fill="#FFC94D"/>
-        <rect class="anta" x="852" y="178" width="40" height="58" fill="#00843F"/>
-      </g>
-      <path class="luci" d="M92 236h34l16 14H76zM250 236h34l16 14h-66zM538 236h34l16 14h-66zM665 236h34l16 14h-66zM852 236h40l16 14h-72z" fill="#FFC94D"/>
-      <path d="M0 236H1000" stroke="#17221C" stroke-opacity=".18" stroke-width="2"/>
-    </svg>
+  <div class="chi-palco">
+    <p class="chi-giro" aria-hidden="true"><span class="chi-fisso">Per chi esce da</span><span class="chi-posti"><span>un ufficio.</span><span>una fabbrica.</span><span>un ospedale.</span><span>un negozio.</span><span>una scuola.</span><span>un magazzino.</span></span></p>
+    <div class="chi-testo">
+      <svg class="chi-fila" viewBox="0 0 400 46" aria-hidden="true"><rect x="12" y="6" width="22" height="34" rx="2" fill="#FFC94D"/><path d="M12 5.2 24 8.4V37.6L12 40.8z" fill="#0B3B22"/><rect x="56" y="6" width="22" height="34" rx="2" fill="#FFC94D"/><path d="M56 5.2 68 8.4V37.6L56 40.8z" fill="#0B3B22"/><rect x="100" y="6" width="22" height="34" rx="2" fill="#FFC94D"/><path d="M100 5.2 112 8.4V37.6L100 40.8z" fill="#0B3B22"/><rect x="144" y="6" width="22" height="34" rx="2" fill="#FFC94D"/><path d="M144 5.2 156 8.4V37.6L144 40.8z" fill="#0B3B22"/><rect x="188" y="6" width="22" height="34" rx="2" fill="#FFC94D"/><path d="M188 5.2 200 8.4V37.6L188 40.8z" fill="#0B3B22"/><rect x="232" y="6" width="22" height="34" rx="2" fill="#FFC94D"/><path d="M232 5.2 244 8.4V37.6L232 40.8z" fill="#0B3B22"/><rect x="276" y="6" width="22" height="34" rx="2" fill="#FFC94D"/><path d="M276 5.2 288 8.4V37.6L276 40.8z" fill="#0B3B22"/><rect x="320" y="6" width="22" height="34" rx="2" fill="#FFC94D"/><path d="M320 5.2 332 8.4V37.6L320 40.8z" fill="#0B3B22"/><rect x="364" y="6" width="22" height="34" rx="2" fill="#FFC94D"/><path d="M364 5.2 376 8.4V37.6L364 40.8z" fill="#0B3B22"/></svg>
+      <h2 id="h-chi">Per chi lavora da dipendente in Italia.</h2>
+      <p class="lead">Non serve che la tua azienda la adotti: la scarichi, inserisci il tuo orario e da lì i conti li fa Uscio.</p>
+      <p class="arrivo">Uscio arriva presto su Google Play. Per domande e suggerimenti scrivi a <a href="mailto:contatti@uscio.app">contatti@uscio.app</a>.</p>
+    </div>
   </div>
 </section>
 </main>

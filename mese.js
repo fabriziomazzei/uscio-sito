@@ -1,10 +1,10 @@
 /* Uscio, il mese in corso (la sezione dopo la giornata).
-   - I puntini che arrivano dalla giornata si raccolgono nel calendario del mese di chi visita, come nell'app:
-     oggi è verde, le feste hanno il numero rosso, i fine settimana sono grigi.
-   - Scorrendo il mese si riempie: i venerdì in smart working, due ore di permesso, i minuti in più di qualche sera
-     e il giorno di ferie che dà più giorni liberi di fila.
-   - Alla fine, mentre il palco se ne va, i giorni tornano puntini e la griglia continua nell'anno (anno.js).
-   Il motore dei puntini è in puntini.js. Con il movimento ridotto il calendario è già pronto e cambiano solo colori e testi. */
+   - I puntini che arrivano dalla giornata si raccolgono nel calendario del mese di chi visita, all'inizio vuoto.
+   - Scorrendo il mese si riempie a strati: feste e weekend, presenze, smart working, permessi, ferie, minuti in più.
+     Ogni strato diventa una voce dell'elenco accanto, che si spunta quando lo strato è completo.
+   - Alla fine il calendario prende il sigillo verde: ogni mese, tutto sotto controllo.
+   - Mentre il palco se ne va, i giorni tornano puntini e la griglia continua nell'anno (anno.js).
+   Il motore dei puntini è in puntini.js. Con il movimento ridotto gli strati arrivano interi, senza movimento. */
 (() => {
   const U = window.UscioPuntini;
   const sezione = document.querySelector('.mese');
@@ -12,10 +12,9 @@
   const scatola = sezione && sezione.querySelector('.calendario');
   if (!U || !palco || !scatola || !document.querySelector('.ingresso') || !('ResizeObserver' in window) || !('IntersectionObserver' in window)) return;
   const { limita, morbido, stile, mescola, ridotto, PASSO } = U;
-  const capitoli = [...sezione.querySelectorAll('.capitolo')];
-  const conto = sezione.querySelector('.conto');
-  const contoSu = conto.querySelector('.conto-su'), contoN = conto.querySelector('.conto-n');
-  const contoUnita = conto.querySelector('.conto-giorni');
+  const voci = [...sezione.querySelectorAll('.spunte li')];
+  const sigillo = sezione.querySelector('.sigillo');
+  const titolo = sezione.querySelector('h2');
   sezione.classList.add('vivo');
 
   /* ---------- Il mese di chi visita ---------- */
@@ -28,7 +27,6 @@
   const festa = (dt) => U.feste(dt.getFullYear()).has(`${dt.getMonth()}-${dt.getDate()}`);
   const libero = (dt) => sett(dt) >= 5 || festa(dt);
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
-  const GIORNI = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
   const maiuscola = (s) => s[0].toUpperCase() + s.slice(1);
   const G = Array.from({ length: NG }, (_, i) => {
     const dt = new Date(Y, M, i + 1);
@@ -77,18 +75,30 @@
   // Per il telefono più giù (tutto.js): lo stesso mese, già organizzato
   window.UscioMese = { Y, M, OGGI, G, SW, PERMESSO, PONTE, NEL_PONTE, SERE, banca: `+${ore(BANCA)}`, permessi: PERMESSI_PRIMA - ORE_PERMESSO, libero, festa };
 
-  // I testi che dipendono dal mese
-  const grandi = capitoli.map((c) => c.querySelector('.stagione'));
-  if (grandi[0]) grandi[0].textContent = maiuscola(MESI[M]);
-  const gPerm = G[PERMESSO - 1], gPonte = G[PONTE.d - 1];
-  if (grandi[2]) grandi[2].textContent = `${maiuscola(GIORNI[gPerm.gs])} ${PERMESSO}`;
-  if (grandi[4]) grandi[4].textContent = `${maiuscola(GIORNI[gPonte.gs])} ${PONTE.d}`;
-  const testoPonte = sezione.querySelector('[data-ponte]');
-  if (testoPonte) {
-    testoPonte.textContent = PONTE.conFesta
-      ? `Le feste sono già segnate, così vedi subito dove un giorno di ferie ti regala ${PONTE.n} giorni liberi di fila.`
-      : `Accanto al fine settimana, un giorno di ferie diventa ${PONTE.n} giorni liberi di fila.`;
-  }
+  // Gli strati, nell'ordine in cui riempiono il mese: per ognuno i giorni che tocca, in ordine di data
+  const FESTE_M = G.filter((g) => g.festa).map((g) => g.d);
+  const PRES = G.filter((g) => lavoro(g) && !SW.includes(g.d) && g.d !== PONTE.d).map((g) => g.d); // il permesso è a ore: quel giorno sei presente
+  const STRATI = [
+    G.filter((g) => g.festa || g.fine).map((g) => g.d), // feste e weekend
+    PRES,
+    SW,
+    [PERMESSO],
+    [PONTE.d],
+    SERE.map((x) => x.d),
+  ];
+  const posto = STRATI.map((lista) => { const m = new Map(); lista.forEach((d, k) => m.set(d, k)); return m; });
+
+  // Le voci dell'elenco, con i numeri di questo mese
+  const elenco = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} e ${a[a.length - 1]}`);
+  const TESTI = [
+    FESTE_M.length ? `${FESTE_M.length > 1 ? 'Feste già segnate' : 'Festa già segnata'}: ${elenco(FESTE_M)} ${MESI[M]}` : 'Weekend segnati, niente feste questo mese',
+    `${PRES.length} giorni di presenza`,
+    `${SW.length} giorni di smart working su ${LIMITE_SW}`,
+    `${ORE_PERMESSO} ore di permesso, saldo aggiornato`,
+    `1 giorno di ferie, ${PONTE.n} liberi di fila`,
+    `+${ore(BANCA)} nella banca ore`,
+  ];
+  voci.forEach((li, i) => { const v = li.querySelector('.voce'); if (v && TESTI[i]) v.textContent = TESTI[i]; });
 
   /* ---------- Dove va ogni giorno ---------- */
   let L = null;
@@ -110,17 +120,37 @@
     });
     const pad = s * 0.42;
     L = { pos, s, x0, y0, larg, alt, lato: s * 0.84, carta: [x0 - pad, y0 - pad, x0 + larg + pad, y0 + alt + pad * 0.8] };
+    // il sigillo verde sta sull'angolo in alto a destra del riquadro; se il titolo gli sta sopra e lo toccherebbe, scende quanto basta
+    if (sigillo) {
+      const d = Math.round(Math.max(40, Math.min(76, s * 1.2)));
+      const sx = L.carta[2] - s * 0.12;
+      let sy = L.carta[1] + s * 0.12;
+      if (titolo) {
+        const pr = palco.getBoundingClientRect(), rg = document.createRange();
+        rg.selectNodeContents(titolo);
+        for (const r of rg.getClientRects()) {
+          const sinistra = r.left - pr.left, destra = r.right - pr.left, su = r.top - pr.top, giu = r.bottom - pr.top;
+          if (destra > sx - d / 2 - 6 && sinistra < sx + d / 2 + 6 && giu > sy - d / 2 - 6 && su < sy + d / 2 + 6) sy = Math.max(sy, giu + 6 + d / 2);
+        }
+        sy = Math.min(sy, L.carta[1] + d / 2 + s * 0.06);
+      }
+      palco.style.setProperty('--sig-x', `${sx.toFixed(1)}px`);
+      palco.style.setProperty('--sig-y', `${sy.toFixed(1)}px`);
+      palco.style.setProperty('--sig-d', `${d}px`);
+    }
     return { n: NG, bersagli: pos };
   }
   // La sezione si allunga di un multiplo del passo dei puntini: così quando il palco riparte la griglia è ancora al passo con l'anno
   function allunga() {
     const h = palco.offsetHeight;
     if (!h) return;
-    sezione.style.setProperty('height', `${h + Math.round(3.4 * h / PASSO) * PASSO}px`);
+    sezione.style.setProperty('height', `${h + Math.round(4 * h / PASSO) * PASSO}px`);
   }
 
   /* ---------- Dove siamo nel mese ---------- */
-  const A = 0.14, CAPITOLI = 4; // fino ad A i puntini si raccolgono, poi i quattro capitoli; quando il palco riparte tornano puntini
+  // fino ad A i puntini si raccolgono nel calendario vuoto, da A a F arrivano i sei strati uno dopo l'altro,
+  // poi il sigillo; quando il palco riparte i giorni tornano puntini
+  const A = 0.12, F = 0.9, N = STRATI.length, S = (F - A) / N, PIENO = 0.7; // a PIENO lo strato è completo e la voce si spunta
   function leggi() {
     const r = sezione.getBoundingClientRect();
     const alto = palco.offsetHeight, corsa = r.height - alto;
@@ -128,48 +158,29 @@
     const g = ridotto.matches ? 1 : limita(p / A);
     // il calendario si scioglie mentre il palco se ne va verso l'alto: niente schermate vuote prima dell'anno
     const m = ridotto.matches || !alto ? 0 : limita((-r.top - corsa) / (alto * 0.5));
-    let cap = 0, q = 0;
-    if (p >= A) { const x = Math.min(CAPITOLI - 1e-6, (p - A) / (1 - A) * CAPITOLI); cap = 1 + Math.floor(x); q = x - Math.floor(x); }
-    if (p >= 1) { cap = CAPITOLI; q = 1; }
-    if (ridotto.matches && cap >= 1) q = 1;
-    const strato = (c, fino) => (cap > c ? 1 : cap === c ? limita(q / fino) : 0);
-    return { g, m, cap, sw: strato(1, 0.7), pe: strato(2, 0.45), bo: strato(3, 0.7), fe: strato(4, 0.5) };
+    const strati = STRATI.map((_, i) => {
+      const v = limita((p - A - i * S) / S);
+      return ridotto.matches ? (v > 0 ? 1 : 0) : v;
+    });
+    return { g, m, strati, fine: p >= F + (1 - F) * 0.25 };
   }
   const visto = (k, n, v) => limita(v * n - k); // l'elemento k di n si accende quando lo strato arriva lì
 
-  let capPrima = -1, contoPrima = '', raccoltoPrima = '';
+  let statoPrima = '', raccoltoPrima = '';
   function aggiorna(st) {
-    if (st.cap !== capPrima) {
-      capPrima = st.cap;
-      palco.dataset.capitolo = st.cap;
-      capitoli.forEach((el, i) => { el.classList.toggle('attivo', i === st.cap); el.classList.toggle('passato', i < st.cap); });
-    }
     // il calcolo raffredda la luce calda della giornata, e quando il mese si scioglie il fondo resta chiaro come l'anno
     const raccolto = st.g.toFixed(3);
     if (raccolto !== raccoltoPrima) { raccoltoPrima = raccolto; palco.style.setProperty('--raccolto', raccolto); }
-    let su = '', n = '', unita = '';
-    if (st.cap === 1) {
-      su = 'Smart working';
-      n = String(SW.filter((_, k) => visto(k, SW.length, st.sw) >= 0.5).length);
-      unita = `giorni su ${LIMITE_SW}`;
-    } else if (st.cap === 2) {
-      su = 'Ti restano'; n = String(st.pe >= 0.5 ? PERMESSI_PRIMA - ORE_PERMESSO : PERMESSI_PRIMA); unita = 'ore di permessi';
-    } else if (st.cap === 3) {
-      su = 'Banca ore';
-      n = `+${ore(SERE.reduce((s, x, k) => s + (visto(k, SERE.length, st.bo) >= 0.5 ? x.min : 0), 0))}`;
-      unita = 'questo mese';
-    } else if (st.cap >= 4) {
-      su = 'Ti godi'; n = String(st.fe >= 0.5 ? PONTE.n : PONTE.senza); unita = 'giorni liberi di fila';
-    }
-    if (!n) return;
-    const tutto = su + n + unita;
-    if (tutto === contoPrima) return;
-    const cambia = contoPrima && contoSu.textContent === su;
-    contoPrima = tutto;
-    contoSu.textContent = su;
-    contoN.textContent = n;
-    contoUnita.textContent = unita;
-    if (cambia) { conto.classList.remove('cambia'); void conto.offsetWidth; conto.classList.add('cambia'); }
+    const stato = st.strati.map((v) => (v >= PIENO ? 2 : v > 0.02 ? 1 : 0)).join('') + (st.fine ? 'c' : '') + (st.m > 0.02 ? 's' : '');
+    if (stato === statoPrima) return;
+    statoPrima = stato;
+    voci.forEach((li, i) => {
+      li.classList.toggle('su', st.strati[i] > 0.02);
+      li.classList.toggle('fatto', st.strati[i] >= PIENO);
+    });
+    palco.classList.toggle('avviato', st.strati[0] > 0.02);
+    palco.classList.toggle('chiuso', st.fine);
+    palco.classList.toggle('sciolto', st.m > 0.02);
   }
 
   // Il posto di ogni giorno in questo momento: dal puntino della griglia al calendario, e alla fine di nuovo puntino
@@ -188,8 +199,10 @@
   /* ---------- Il disegno ---------- */
   const BIANCO = [255, 255, 255], INCH = [23, 34, 28], ATTESA = [118, 132, 125], VERDE = [0, 132, 63], VERDE_SCURO = [0, 107, 53];
   const ROSSO = [200, 32, 43], AMBRA = [232, 150, 12];
-  // I colori dei giorni, come nel calendario dell'app; le causali in tinte chiare con la sigla
-  const FONDO = { lavoro: [244, 246, 245], fine: [233, 237, 234], festa: [252, 233, 234], oggi: VERDE, sw: [221, 239, 215], p: [255, 235, 181], f: [255, 201, 77] };
+  // I colori dei giorni, come nel calendario dell'app; le causali in tinte chiare con la sigla.
+  // All'inizio il mese è vuoto: quadratini chiari e numeri tenui. Le presenze diventano quadratini bianchi con il bordo
+  const VUOTO = [240, 243, 241], TENUE = [146, 158, 152], MARRONE = [122, 78, 0];
+  const FONDO = { fine: [228, 233, 230], festa: [252, 233, 234], pres: BIANCO, sw: [221, 239, 215], p: [255, 235, 181], f: [255, 201, 77] };
   const FONT = 'Archivo, system-ui, sans-serif';
 
   function tondo(ctx, x, y, w, h, r) {
@@ -246,15 +259,17 @@
         ctx.fillText(c, L.x0 + (j + 0.5) * s, L.y0 + 1.5 * s);
       });
     }
+    // quanto è avanti ogni strato: i giorni si accendono uno dopo l'altro fino a PIENO
+    const v = st.strati.map((x) => limita(x / PIENO));
     // La fascia dei giorni liberi di fila (dietro ai giorni)
-    const fascia = limita(st.fe * 2 - 0.6) * aTesti;
+    const fascia = limita(v[4] * 2 - 0.6) * aTesti;
     if (fascia > 0.01) {
       const righe = new Map();
       NEL_PONTE.forEach((d) => {
         const i = d - 1, c = PRIMO + i, r = Math.floor(c / 7);
         const x = L.pos[i * 2], y = L.pos[i * 2 + 1];
-        const v = righe.get(r);
-        righe.set(r, v ? [Math.min(v[0], x), Math.max(v[1], x), y] : [x, x, y]);
+        const w = righe.get(r);
+        righe.set(r, w ? [Math.min(w[0], x), Math.max(w[1], x), y] : [x, x, y]);
       });
       ctx.fillStyle = stile([255, 201, 77], 0.5 * fascia);
       righe.forEach(([x1, x2, y]) => {
@@ -264,30 +279,37 @@
       });
     }
     // I giorni
-    const sere = new Map(SERE.map((x, k) => [x.d, visto(k, SERE.length, st.bo)]));
+    const quanto = (strato, d) => { const k = posto[strato].get(d); return k === undefined ? -1 : visto(k, STRATI[strato].length, v[strato]); };
     for (let i = 0; i < NG; i++) {
       const g = G[i], d = i + 1, k = forma[i];
       const x = P.hx[i] + P.dx[i], y = P.hy[i] + P.dy[i];
       const T = P.tinta(i);
-      // come è il giorno a calendario fatto
-      let fondo = g.festa ? FONDO.festa : g.fine ? FONDO.fine : FONDO.lavoro;
-      let numero = g.festa ? ROSSO : g.fine ? ATTESA : INCH;
+      // com'è il giorno a questo punto degli strati; "salto" fa gonfiare un attimo il quadratino che cambia
+      let fondo = VUOTO, numero = TENUE, bordo = 0, salto = 0;
       let sigla = '', tSigla = 0, colSigla = INCH;
-      const iSW = SW.indexOf(d);
-      if (iSW >= 0) {
-        const t = visto(iSW, SW.length, st.sw);
-        fondo = mescola(fondo, FONDO.sw, t); numero = mescola(numero, VERDE_SCURO, t); sigla = 'SW'; tSigla = t; colSigla = VERDE_SCURO;
-      } else if (d === PERMESSO) {
-        const t = limita(st.pe * 1.6);
-        fondo = mescola(fondo, FONDO.p, t); numero = mescola(numero, [122, 78, 0], t); sigla = 'P 2h'; tSigla = t; colSigla = [122, 78, 0];
-      } else if (d === PONTE.d) {
-        const t = limita(st.fe * 2);
-        fondo = mescola(fondo, FONDO.f, t); sigla = 'F'; tSigla = t; colSigla = INCH;
+      const cambia = (t) => { salto = Math.max(salto, Math.sin(Math.PI * t)); return t; };
+      let t = quanto(0, d);
+      if (t >= 0) {
+        cambia(t);
+        fondo = mescola(VUOTO, g.festa ? FONDO.festa : FONDO.fine, t);
+        numero = mescola(TENUE, g.festa ? ROSSO : ATTESA, t);
+      } else if ((t = quanto(1, d)) >= 0) {
+        cambia(t);
+        fondo = mescola(VUOTO, FONDO.pres, t); numero = mescola(TENUE, INCH, t); bordo = t;
       }
-      if (d === OGGI) { fondo = FONDO.oggi; numero = BIANCO; colSigla = BIANCO; }
+      if ((t = quanto(2, d)) >= 0) {
+        cambia(t);
+        fondo = mescola(fondo, FONDO.sw, t); numero = mescola(numero, VERDE_SCURO, t); sigla = 'SW'; tSigla = t; colSigla = VERDE_SCURO;
+      } else if ((t = quanto(3, d)) >= 0) {
+        cambia(t);
+        fondo = mescola(fondo, FONDO.p, t); numero = mescola(numero, MARRONE, t); bordo *= 1 - t; sigla = `P ${ORE_PERMESSO}h`; tSigla = t; colSigla = MARRONE;
+      } else if ((t = quanto(4, d)) >= 0) {
+        cambia(t);
+        fondo = mescola(fondo, FONDO.f, t); numero = mescola(numero, INCH, t); sigla = 'F'; tSigla = t;
+      }
       // dal puntino della griglia al quadratino del calendario
       const kq = Math.round(k * 16) / 16;
-      const lt = T.r * 2 + (lato - T.r * 2) * k;
+      const lt = (T.r * 2 + (lato - T.r * 2) * k) * (1 + 0.12 * salto * k);
       const rr = lt / 2 + (lt * 0.24 - lt / 2) * k;
       const col = mescola(T.c, fondo, kq), alfa = T.a + (1 - T.a) * kq;
       ctx.fillStyle = stile(col, alfa);
@@ -295,6 +317,19 @@
       ctx.fill();
       const aN = limita((k - 0.6) / 0.4) * (st.m > 0 ? 1 - limita(st.m / 0.4) : 1);
       if (aN <= 0.01) continue;
+      if (bordo > 0.01) {
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = stile(INCH, 0.16 * bordo * aN);
+        ctx.stroke();
+      }
+      // oggi: un anello verde attorno al giorno, qualunque cosa ci sia dentro
+      if (d === OGGI) {
+        const m = Math.max(2, s * 0.05);
+        ctx.lineWidth = m;
+        ctx.strokeStyle = stile(VERDE, aN);
+        tondo(ctx, x - lt / 2 - m * 1.2, y - lt / 2 - m * 1.2, lt + m * 2.4, lt + m * 2.4, rr + m);
+        ctx.stroke();
+      }
       // il numero (sale un po' quando arriva la sigla) e la sigla
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -307,10 +342,10 @@
         ctx.fillText(sigla, x, y + lato * 0.24);
       }
       // la sera in cui sei uscito più tardi: un puntino ambra nell'angolo
-      const tb = sere.get(d);
+      const tb = quanto(5, d);
       if (tb > 0.01) {
         ctx.beginPath();
-        ctx.arc(x + lato * 0.3, y - lato * 0.3, s * 0.065 * (0.6 + 0.4 * tb), 0, Math.PI * 2);
+        ctx.arc(x + lato * 0.3, y - lato * 0.3, s * 0.065 * (0.6 + 0.4 * tb) * (1 + 0.5 * Math.sin(Math.PI * tb)), 0, Math.PI * 2);
         ctx.fillStyle = stile(AMBRA, aN * tb);
         ctx.fill();
       }
@@ -337,7 +372,7 @@
     leggi, aggiorna, posti,
     griglia: (st) => Math.max(1 - limita(st.g / 0.35), morbido(limita((st.m - 0.35) / 0.65))),
     pesoElementi: (st) => (st.g >= 1 && st.m <= 0 ? 0.35 : 1),
-    firma: (st) => [Math.round(st.g * 1500), Math.round(st.m * 1500), st.cap, Math.round(st.sw * 300), Math.round(st.pe * 200), Math.round(st.bo * 300), Math.round(st.fe * 300)].join(),
+    firma: (st) => [Math.round(st.g * 1500), Math.round(st.m * 1500), ...st.strati.map((x) => Math.round(x * 400))].join(),
     riquadro, margine: 40, disegna,
   });
   if (document.fonts) document.fonts.ready.then(() => campo.costruisci());
