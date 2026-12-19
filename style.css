@@ -25,9 +25,7 @@ a{color:var(--accento)}
 .testa{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1180px;margin:0 auto;padding:12px var(--margine)}
 .marchio{display:inline-flex;align-items:center;gap:10px;padding:8px 0;color:var(--testo);text-decoration:none;font-weight:780;font-size:23px;font-stretch:var(--stretto);letter-spacing:.01em}
 .marchio svg{width:34px;height:34px;flex:none}
-.testa nav{display:flex;gap:2px}
-.testa nav a{display:inline-block;padding:12px 10px;border-radius:8px;color:var(--testo-2);text-decoration:none;font-weight:600;font-size:16px}
-.testa nav a:hover{color:var(--testo)}
+.testa-presto{margin:0;padding:12px 0;color:var(--testo-2);font-weight:600;font-size:16px}
 
 /* Ingresso: l'ufficio con la porta socchiusa sul pomeriggio */
 .ingresso{--porta-w:min(66vw,340px,calc(58svh * .7));position:relative;overflow-x:clip;padding:4px var(--margine) 64px;text-align:center}
