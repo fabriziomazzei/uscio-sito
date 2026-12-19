@@ -146,7 +146,7 @@ html[data-stato="fuori"] .mese.vivo .palco::before{opacity:1}
 
 /* Sezioni */
 .cornice{max-width:1080px;margin:0 auto;padding:0 var(--margine)}
-main section:not(.ingresso):not(.anno):not(.mese):not(.tutto):not(.chiusura){padding:clamp(64px,9vw,112px) 0}
+main section:not(.ingresso):not(.anno):not(.mese):not(.tutto):not(.chiusura):not(.ferma){padding:clamp(64px,9vw,112px) 0}
 h2{margin:0 0 clamp(28px,4vw,48px);font-size:clamp(34px,5vw,58px);line-height:1.02;font-weight:800;letter-spacing:-.01em}
 
 /* La giornata: scorrendo passano le ore e la luce si scalda */
@@ -155,6 +155,9 @@ h2{margin:0 0 clamp(28px,4vw,48px);font-size:clamp(34px,5vw,58px);line-height:1.
 html[data-stato="fuori"] .giornata::before{opacity:1}
 .giornata h2{font-stretch:var(--stretto)}
 .giornata > .cornice{position:relative}
+/* Con porta.js la giornata si ferma sullo schermo mentre passano le ore (se ci sta tutta in altezza) */
+.giornata.ferma > .cornice{position:sticky;top:0;display:grid;align-content:center;height:100vh;height:100svh}
+.giornata.ferma .orologio{position:relative;top:auto;align-self:center}
 .orari{position:relative;margin:0;padding:0 0 0 34px;list-style:none}
 .orari::before{content:"";position:absolute;left:9px;top:30px;bottom:34px;width:2px;border-radius:2px;background:rgb(var(--ombra) / .14)}
 .orari::after{content:"";position:absolute;left:1px;top:22px;width:18px;height:calc(8px + (100% - 64px) * var(--giorno));background:radial-gradient(circle 8px at 50% calc(100% - 8px),var(--ambra) 92%,transparent),linear-gradient(var(--ambra),var(--ambra)) 50% 0/2px calc(100% - 8px) no-repeat}

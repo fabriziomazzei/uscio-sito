@@ -4,7 +4,7 @@
      Più giù i puntini continuano (puntini.js) e diventano i giorni del mese (mese.js) e dell'anno (anno.js).
    - "Timbra l'uscita": la porta si spalanca, l'aria del fuori spazza via i puntini e la luce calda
      riempie la pagina. Per rientrare bisogna confermare.
-   - Scorrendo la giornata passano le ore; sul titolo al sole, vicino al telefono, le ombre girano come se si muovesse il sole. */
+   - Nella giornata lo schermo si ferma mentre passano le ore, poi riprende a scorrere; sul titolo al sole, vicino al telefono, le ombre girano come se si muovesse il sole. */
 (() => {
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s);
@@ -94,14 +94,34 @@
   };
 
   const meseSotto = document.querySelector('.mese');
+  // La giornata si ferma sullo schermo mentre passano le ore, poi la pagina riprende a scorrere.
+  // Solo se ci sta tutta in altezza e senza movimento ridotto; altrimenti le ore seguono lo scorrere normale.
+  const cornice = giornata && $('.cornice', giornata);
+  const titoloG = giornata && $('h2', giornata);
+  let ferma = false;
+  function fermaGiornata() {
+    if (!giornata || !cornice || !giorno || !titoloG) return;
+    const alto = giorno.getBoundingClientRect().bottom - titoloG.getBoundingClientRect().top;
+    const puo = !ridotto.matches && alto + 48 <= innerHeight;
+    if (puo !== ferma) { ferma = puo; giornata.classList.toggle('ferma', ferma); }
+    if (ferma) giornata.style.setProperty('height', `${Math.round(cornice.offsetHeight * 2.4)}px`);
+    else giornata.style.removeProperty('height');
+  }
   let giornoPrima = '';
   function scorriGiornata() {
     if (!orari || !giornata) return;
     const r = orari.getBoundingClientRect();
-    const linea = innerHeight * 0.55;
     const inizio = 30;
     const fine = r.height - 34;
-    const y = Math.min(fine, Math.max(inizio, linea - r.top));
+    let y;
+    if (ferma) {
+      // fermi sullo schermo: le ore passano con lo scorrere, con una pausa all'inizio e una alla fine
+      const g = giornata.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -g.top / Math.max(1, g.height - innerHeight)));
+      y = inizio + (fine - inizio) * Math.min(1, Math.max(0, (p - 0.1) / 0.75));
+    } else {
+      y = Math.min(fine, Math.max(inizio, innerHeight * 0.55 - r.top));
+    }
     const avanzamento = (y - inizio) / (fine - inizio);
     const giornoOra = avanzamento.toFixed(4);
     if (giornoOra !== giornoPrima) {
@@ -404,7 +424,7 @@
     document.dispatchEvent(new CustomEvent('uscio:soffio', { detail: { x, y } }));
   };
 
-  addEventListener('resize', () => { misuraLama(); disegnaPorta(); scorriGiornata(); ombreAlSole(); });
+  addEventListener('resize', () => { misuraLama(); disegnaPorta(); fermaGiornata(); scorriGiornata(); ombreAlSole(); });
 
   /* ---------- Timbra l'uscita, e per rientrare si conferma ---------- */
   if (tasto && esito && rientro && torna && conferma && resta && rientra) {
@@ -443,6 +463,9 @@
   misuraLama();
   new ResizeObserver(misuraLama).observe(ingresso);
   disegnaPorta();
+  fermaGiornata();
+  if (document.fonts) document.fonts.ready.then(() => { fermaGiornata(); scorriGiornata(); });
+  ridotto.addEventListener('change', () => { fermaGiornata(); scorriGiornata(); });
   scorriGiornata();
   ombreAlSole();
   setTimeout(anima, ridotto.matches ? 0 : 350);
