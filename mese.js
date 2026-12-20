@@ -198,6 +198,7 @@
 
   /* ---------- Il disegno ---------- */
   const BIANCO = [255, 255, 255], INCH = [23, 34, 28], ATTESA = [118, 132, 125], VERDE = [0, 132, 63], VERDE_SCURO = [0, 107, 53];
+  const FINE_N = [94, 107, 101]; // il numero dei weekend, #5E6B65 come nell'app (4,5:1 sul fondo grigio)
   const ROSSO = [200, 32, 43], AMBRA = [232, 150, 12];
   // I colori dei giorni, come nel calendario dell'app; le causali in tinte chiare con la sigla.
   // All'inizio il mese è vuoto: quadratini chiari e numeri tenui. Le presenze diventano quadratini bianchi con il bordo
@@ -292,7 +293,7 @@
       if (t >= 0) {
         cambia(t);
         fondo = mescola(VUOTO, g.festa ? FONDO.festa : FONDO.fine, t);
-        numero = mescola(TENUE, g.festa ? ROSSO : ATTESA, t);
+        numero = mescola(TENUE, g.festa ? ROSSO : FINE_N, t);
       } else if ((t = quanto(1, d)) >= 0) {
         cambia(t);
         fondo = mescola(VUOTO, FONDO.pres, t); numero = mescola(TENUE, INCH, t); bordo = t;

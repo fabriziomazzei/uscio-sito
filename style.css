@@ -231,7 +231,7 @@ html[data-stato="fuori"] .tutto-tela{opacity:0}
 .app-mese{display:grid;grid-template-columns:repeat(7,1fr);gap:.9cqi;margin-top:1.6cqi}
 .app-mese i{display:grid;place-items:center;aspect-ratio:1;border-radius:1.3cqi;background:#F4F6F5;color:var(--inchiostro);font-size:2.7cqi;font-style:normal;font-weight:650;font-variant-numeric:tabular-nums}
 .app-mese i.vuoto{background:none}
-.app-mese i.fine{background:#E9EDEA;color:var(--attesa)}
+.app-mese i.fine{background:#E9EDEA;color:#5E6B65}
 .app-mese i.festa{background:#FCE9EA;color:var(--rosso)}
 .app-mese i.sw{background:#DDEFD7;color:var(--verde-scuro)}
 .app-mese i.p{background:#FFEBB5;color:#7A4E00}
